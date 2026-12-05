@@ -18,11 +18,11 @@ const char header[] = "elapsed_ms,x_g,y_g,z_g,total_g,mould_C,air_C,rh_pct\n";
 
 String path(unsigned number) { return "/runs/R" + String(number) + ".csv"; }
 
-void status() {
-    telemetry("REC %u %lu\n", active ? id : 0, active ? millis()-started : 0UL);
+void status(Print &reply) {
+    reply.printf("REC %u %lu\n", active ? id : 0, active ? millis()-started : 0UL);
 }
 
-bool storage() {
+bool storage(Print *reply = nullptr) {
     if (mounted) return true;
 #ifdef MOULD_LOGGER_REVB
     const bool ready = card.setPins(15, 16, 17) && card.begin("/sdcard", true);
@@ -32,7 +32,9 @@ bool storage() {
     mounted = ready && (card.exists("/runs") || card.mkdir("/runs"));
     if (!mounted) {
         card.end();
-        telemetryLine("ERR Insert a FAT-formatted microSD card and retry.");
+        const char *message = "ERR Insert a FAT-formatted microSD card and retry.";
+        if (reply) reply->println(message);
+        else telemetryLine(message);
     }
     return mounted;
 }
@@ -41,7 +43,8 @@ void failedWrite() {
     active.close();
     card.end();
     mounted = false;
-    status();
+    status(Serial);
+    status(phone);
     telemetryLine("ERR Recording stopped: SD write failed.");
 }
 
@@ -52,10 +55,10 @@ void row(const String &motion) {
     if (millis()-lastFlush >= 1000) { active.flush(); lastFlush = millis(); }
 }
 
-void command(const char *line) {
-    if (!strcmp(line,"STATUS")) { status(); return; }
-    if (!strcmp(line,"STOP")) { if (active) { active.flush(); active.close(); } status(); return; }
-    if (!storage()) return;
+void command(const char *line, Print &reply) {
+    if (!strcmp(line,"STATUS")) { status(reply); return; }
+    if (!strcmp(line,"STOP")) { if (active) { active.flush(); active.close(); } status(reply); return; }
+    if (!storage(&reply)) return;
     if (!strcmp(line,"START")) {
         if (!active) {
             do { ++id; } while (card.exists(path(id)));
@@ -64,50 +67,64 @@ void command(const char *line) {
             active.flush();
             started = lastFlush = millis();
         }
-        status();
+        status(reply);
     } else if (!strcmp(line,"LIST")) {
         File dir = card.open("/runs");
-        if (!dir) { telemetryLine("ERR Cannot open runs directory."); return; }
-        telemetryLine("RUNS");
+        if (!dir) { reply.println("ERR Cannot open runs directory."); return; }
+        reply.println("RUNS");
         for (File file=dir.openNextFile(); file; file=dir.openNextFile()) {
             unsigned number; int used=0;
             if (!file.isDirectory() && sscanf(file.name(),"R%u.csv%n",&number,&used)==1 &&
                 used && !file.name()[used] && !(active && number==id))
-                telemetry("RUN %u %lu\n",number,(unsigned long)file.size());
+                reply.printf("RUN %u %lu\n",number,(unsigned long)file.size());
             file.close();
         }
-        telemetryLine("ENDRUNS");
+        reply.println("ENDRUNS");
     } else {
         unsigned number, offset; char extra;
         if (sscanf(line,"GET %u %u%c",&number,&offset,&extra)!=2 || (active && number==id)) {
-            telemetryLine("ERR Invalid request."); return;
+            reply.println("ERR Invalid request."); return;
         }
         File file = card.open(path(number), FILE_READ);
         uint8_t data[480], encoded[641];
-        if (!file || offset>=file.size() || !file.seek(offset)) { telemetryLine("ERR Cannot read run."); return; }
+        if (!file || offset>=file.size() || !file.seek(offset)) { reply.println("ERR Cannot read run."); return; }
         int count=file.read(data,sizeof(data));
         size_t length=0;
         if(count<=0 || mbedtls_base64_encode(encoded,sizeof(encoded),&length,data,count)!=0) {
-            telemetryLine("ERR SD read failed."); return;
+            reply.println("ERR SD read failed."); return;
         }
-        phone.printf("DATA %u %u %s\n",number,offset,reinterpret_cast<char*>(encoded));
+        reply.printf("DATA %u %u %s\n",number,offset,reinterpret_cast<char*>(encoded));
     }
 }
 
-void poll() {
-    static char line[48];
-    static size_t used=0;
-    static bool overflow=false;
-    if (!phone.peerCount()) { used=0; overflow=false; return; }
-    while (phone.available()) {
-        int c=phone.read();
-        if(c=='\n') {
-            line[used]=0;
-            if (!overflow && used) command(line);
-            used=0; overflow=false;
-        } else if (c!='\r' && c>=0) {
-            if(used+1<sizeof(line)) line[used++]=char(c); else overflow=true;
+struct CommandReader {
+    char line[48] = {};
+    size_t used = 0;
+    bool overflow = false;
+
+    void reset() { used = 0; overflow = false; }
+
+    void poll(Stream &port) {
+        // Bound work per pass so neither transport can starve sensor sampling.
+        for (unsigned n = 0; n < sizeof(line) && port.available(); ++n) {
+            int c = port.read();
+            if (c == '\n') {
+                line[used] = 0;
+                if (!overflow && used) command(line, port);
+                reset();
+            } else if (c != '\r' && c >= 0) {
+                if (used + 1 < sizeof(line)) line[used++] = char(c);
+                else overflow = true;
+            }
         }
     }
+};
+
+void poll() {
+    static CommandReader usb, ble;
+    if (Serial) usb.poll(Serial);
+    else usb.reset();
+    if (phone.peerCount()) ble.poll(phone);
+    else ble.reset();
 }
 }

@@ -277,7 +277,10 @@ void serviceFrontPanel() {
     if (input != previous) { previous = input; changed = now; }
     if (input != stable && now - changed >= 30) {
         stable = input;
-        if (stable == LOW) logger::command(logger::active ? "STOP" : "START");
+        if (stable == LOW) {
+            logger::command(logger::active ? "STOP" : "START", Serial);
+            logger::status(phone);
+        }
     }
     if (!oledReady || now - lastDisplay < 1000) return;
     lastDisplay = now;
