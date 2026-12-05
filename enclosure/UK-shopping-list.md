@@ -20,3 +20,11 @@ Checked 5 December 2026 for two complete units. The quantities below are totals 
 **Delivery:** CPC quotes usually 48 hours for standard mainland delivery or next working day for express. Mouser quotes 2–3 days in most cases, and Westfield offers a mainland next-day courier. These estimates apply to stock items. The dated basket and manufacturing schedules determine actual arrival. [CPC](https://cpc.farnell.com/help/delivery-information) · [Mouser](https://www.mouser.co.uk/en/applications/new-customers/) · [Westfield](https://www.westfieldfasteners.co.uk/Delivery.html)
 
 [Rev B PCB assembly files](../pcb/Assembly-quote) · [Three print files and insert drawing](Quote) · [Assembly and battery routing](Assembly.md)
+
+## JLC manufacturing quote for two complete sets
+
+On 5 December 2026, the basket priced five bare Rev B PCBs at £10.07 and Standard top-side assembly of two at £123.71. Select J1 (USB4105-GF-A) explicitly if JLC leaves the USB connector unticked. The quote included J1 and the Molex J2 battery socket.
+
+Two sets of black MJF PA11-HP nylon parts came to £19.09 across three lines. The pair of battery trays cost £8.58, the electronics halves with two fitted M3 inserts each cost £8.42, and the battery guards cost £2.09. Attach the M3 PDF to the electronics half and enter an insert quantity of two per part.
+
+The dated manufacturing subtotal was **£152.87** before shipping, coupons and any checkout taxes. Shipping and delivery estimates vary by destination and order date.
