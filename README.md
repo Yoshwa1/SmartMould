@@ -5,7 +5,7 @@ Rev D is an ESP32-S3 data logger for two Type T thermocouples, one three-wire 35
 ![Rev D enclosure and terminal wiring](Enclosure/RevD-Slim/Terminal-wiring.png)
 
 - [KiCad project](PCB/MouldLogger-RevD/MouldLogger-RevD.kicad_pro) and [schematic PDF](PCB/MouldLogger-RevD/MouldLogger-RevD.pdf)
-- [Rev D-I4 enclosure print files and insert drawing](Enclosure/RevD-Slim/M3-insert-option/JLC3DP-upload-Rev-D-I4) and [matching fastener and assembly guide](Enclosure/RevD-Slim/M3-insert-option/Assembly.md)
+- [Rev D-I5 enclosure print files and insert drawing](Enclosure/RevD-Slim/M3-insert-option/JLC3DP-upload-Rev-D-I5) and [matching fastener and assembly guide](Enclosure/RevD-Slim/M3-insert-option/Assembly.md)
 - [Original Rev D assembly and wiring](Enclosure/RevD-Slim/Assembly.md)
 - [Printable parts and rotatable models](Enclosure/RevD-Slim)
 - [JLCPCB quote files and order settings](PCB/MouldLogger-RevD/Assembly-quote)

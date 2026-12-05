@@ -33,7 +33,8 @@ def pilot(x,y,bottom,top,outer,inner,depth):
 
 TERMINAL_OPENINGS = [(32.5,51.6), (14.,29.6)]
 
-def case(outline=None, front_face=FRONT, rear_screws=REAR_SCREWS, guard_screws=GUARD_SCREWS):
+def case(outline=None, front_face=FRONT, rear_screws=REAR_SCREWS, guard_screws=GUARD_SCREWS,
+         cell_size=(CELL_X,CELL_Y), lead_opening=None):
     outer = rounded(0,FRONT,0,WIDTH,DEPTH,SEAM,4) if outline is None else outline.extrude(SEAM)
     shell=outer-rounded(WALL,2.6,FLOOR,85.8-WALL,71-2.6,SEAM,2)
     for x,y in rear_screws:
@@ -48,13 +49,15 @@ def case(outline=None, front_face=FRONT, rear_screws=REAR_SCREWS, guard_screws=G
     shell-=box(10,front_face-1,PCB_TOP-.5,14,4+FRONT-front_face,6)
     # Rounded side stops leave the lead exit open on the right.
     bx,by=CELL_CENTRE
-    x0,x1=bx-CELL_X/2-.9,bx+CELL_X/2+.9
-    y0,y1=by-CELL_Y/2-.9,by+CELL_Y/2+.9
+    x0,x1=bx-cell_size[0]/2-.9,bx+cell_size[0]/2+.9
+    y0,y1=by-cell_size[1]/2-.9,by+cell_size[1]/2+.9
     for y in (y0-1.5,y1):
         shell+=rounded(x0-1.5,y,FLOOR-.2,x1-x0+3,1.5,4,.65)
     shell+=rounded(x0-1.5,y0,FLOOR-.2,1.5,y1-y0,4,.65)
-    for y in (y0,y1-6):
-        shell+=rounded(x1,y,FLOOR-.2,1.5,6,4,.65)
+    opening = lead_opening or (y0+6,y1-6)
+    for lower,upper in ((y0-(.3 if lead_opening else 0),opening[0]),(opening[1],y1+(.3 if lead_opening else 0))):
+        if upper-lower >= 1.5:
+            shell+=rounded(x1,lower,FLOOR-.2,1.5,upper-lower,4,.65)
     for x,y in guard_screws:
         shell+=pilot(x,y,0,GUARD_UNDERSIDE,3.0,1.05,6)
     # Transverse cable-tie passage above the floor, outside the pouch envelope.
@@ -189,7 +192,3 @@ if __name__=='__main__':
         for b in parts[:i]: assert (a^b).volume()<.0001, 'parts intersect'
     for name,part,flip in zip(['Base','Lid','Battery-guard','Record-button'],parts,[False,True,False,True]):
         export(name,part,flip)
-
-
-
-
