@@ -18,3 +18,11 @@ R18, R19 and R20 require 350 Ω precision bridge completion resistors. The selec
 [JLCPCB via options](https://jlcpcb.com/help/article/pcb-via-covering) · [Assembly order steps](https://jlcpcb.com/help/article/how-do-i-place-a-pcba-order) · [Global sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service)
 
 The keyed AKY0833 plug carries black/ground on J2-1, yellow/NTC on J2-2 and red/battery positive on J2-3. Check the first pack at its connector before mating. [Akyga pack drawing, page 5](https://elektronik.ropla.eu/pdf/stock/aky/aky0833.pdf#page=5) · [Molex receptacle cavity numbering](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/510/51021/510210300_sd.pdf) · [Molex right-angle header](https://www.molex.com/en-us/products/part-detail/0532610371)
+
+## Placement preview
+
+CPL.csv uses JLC part-specific origins and rotations. A fresh KiCad position export alone will lose the corrections. Corrected origins are used for J1, J2, J3, J5, J7, J8, SW1 and U4. Corrected rotations are used for D1, J8, U3, U5, U7, U8 and U9. The four-pole and three-pole WAGO footprints each use two solder pins per electrical terminal.
+
+When replacing an earlier CPL, start from the new file without carrying over manual placement adjustments. Check U4 castellations, J8 pin 1, WAGO drill pairs, SW1 locating pegs and IC pin 1 in the refreshed preview. Request placement confirmation before assembly.
+
+For a prototype without strain sensing, deselect R18, R19 and R20 in parts matching and specify that only these three positions are intentionally unpopulated. Use that instruction in place of the fully populated order remark above.
