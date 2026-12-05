@@ -1,68 +1,68 @@
-﻿Assembly,Qty per logger,Reference / location,Part or schematic value,Manufacturer part / selection,KiCad footprint,Purchasing or assembly note
-PCB assembly,1,C1,1u / 10V,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,2,"C2, C3",4.7u / 10V,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,D1,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,Match package and ordering suffix before purchase.
-PCB assembly,1,J1,USB4105,GCT USB4105-xx-A (select finish),Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,Match package and ordering suffix before purchase.
-PCB assembly,1,J2,1S / 10k NTC,JST S3B-PH-K (side entry),Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,Match package and ordering suffix before purchase.
-PCB assembly,2,"R1, R2",5.1k 1%,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,R3,3.57k / 250 mA,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,R4,3.24k,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,R5,68k,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,3,"R6, R9, R28",100k,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,13,"R7, R8, R12, R13, R14, R15, R29, R30, R31, R32, R33, R34, R35",10k,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,U1,BQ24074RGT,BQ24074RGT,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,Match package and ordering suffix before purchase.
-PCB assembly,9,"C4, C10, C12, C16, C18, C20, C23, C26, C28",100n,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,2,"C5, C6",10u / 10V,,Capacitor_SMD:C_1206_3216Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,3,"C7, C8, C9",22u / 10V,,Capacitor_SMD:C_1206_3216Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,L1,1.5uH / Isat ≥4A,,Inductor_SMD:L_Bourns_SRN6045TA,Verify saturation and RMS current at operating temperature.
-PCB assembly,1,SW1,MAIN POWER,C&K JS102011SAQN,Button_Switch_SMD:SW_SPDT_CK_JS102011SAQN,Directly operated at the PCB edge; use the Rev D shell.
-PCB assembly,1,U2,TPS63021DSJ,TPS63021DSJ,Logger:TI_DSJ_R-PVSON-N14,Match package and ordering suffix before purchase.
-PCB assembly,1,U3,MAX17048G,MAX17048G,Package_DFN_QFN:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm,Match package and ordering suffix before purchase.
-PCB assembly,2,"C11, C27",10u,,Capacitor_SMD:C_1206_3216Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,C13,1u,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,2,"R10, R11",22R,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,SW2,REC / STOP,"PTS810 family, 2.5 mm actuator height",Button_Switch_SMD:SW_SPST_PTS810,Match package and ordering suffix before purchase.
-PCB assembly,1,SW3,BOOT,PTS810 family,Button_Switch_SMD:SW_SPST_PTS810,Match package and ordering suffix before purchase.
-PCB assembly,1,SW4,RESET,PTS810 family,Button_Switch_SMD:SW_SPST_PTS810,Match package and ordering suffix before purchase.
-PCB assembly,1,U4,ESP32-S3-WROOM-1-N8,ESP32-S3-WROOM-1-N8,Logger:ESP32-S3-WROOM-1_Edge,Match package and ordering suffix before purchase.
-PCB assembly,1,C14,100n / VDD,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,C15,100n / IO_VDD,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,2,"R16, R17",4.7k,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,U5,KX134-1211,KX134-1211,Package_LGA:Kionix_LGA-12_2x2mm_P0.5mm_LayoutBorder2x4y,Match package and ordering suffix before purchase.
-PCB assembly,1,U6,SHT45-AD1F-R2,SHT45-AD1F-R2,Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad,Match package and ordering suffix before purchase.
-PCB assembly,3,"C17, C19, C21",100n differential,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,4,"FB1, FB2, FB3, FB4",FB / 600R @100MHz,,Inductor_SMD:L_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,J3,WAGO 2601-1104,WAGO 2601-1104,TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1104_1x04_P3.50mm_Horizontal,Match package and ordering suffix before purchase.
-PCB assembly,2,"U7, U8",MCP9600,Microchip MCP9600-E/MX,Package_DFN_QFN:QFN-20-1EP_5x5mm_P0.65mm_EP3.35x3.35mm,Match package and ordering suffix before purchase.
-PCB assembly,1,C24,100n / AVDD,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,C25,100n / DVDD,,Capacitor_SMD:C_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,J5,WAGO 2601-1103,WAGO 2601-1103,TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal,Match package and ordering suffix before purchase.
-PCB assembly,3,"R18, R19, R20",350R / 0.05%,,Resistor_SMD:R_0603_1608Metric,"Bridge completion; select matched low-TCR 350 ohm, 0.05% parts."
-PCB assembly,2,"R21, R22",100R,,Resistor_SMD:R_0603_1608Metric,Match value and footprint; choose supplier MPN.
-PCB assembly,1,U9,ADS1232IPW,ADS1232IPW,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,Match package and ordering suffix before purchase.
-PCB assembly,1,J7,DM3AT,Hirose DM3AT-SF-PEJM5,Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5,Match package and ordering suffix before purchase.
-PCB assembly,1,J8,SSD1306 OLED harness,JST B8B-PH-K,Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,Match package and ordering suffix before purchase.
-Fabrication,1,PCB,Rev D bare board,MouldLogger-RevD.kicad_pcb,,"Four-layer, 1.6 mm; confirm via-in-pad process with fabricator."
-Display,1,OLED,0.96 inch 128 x 64 SSD1306 OLED,"Adafruit 326, STEMMA QT revision",,Open display jumpers J1 and J2 for SPI; mount to lid.
-Power,1,Battery,Protected 1S 4.2 V full-charge pouch pack with 10k NTC,Select pack within 50 x 34 x 7 mm envelope,,"Verify wrapped dimensions, right-side leads, approved mounting, -10 C discharge and charge limits, 250 mA charge compatibility, NTC curve and required capacity."
-Wiring,1,J2 mate,3-way PH housing,JST PHR-3,,"Count once if supplied with pack. Pin 1 BAT+, 2 NTC, 3 GND."
-Wiring,1,J8 mate,8-way PH housing,JST PHR-8,,Seven populated cavities. Leave cavity 8 empty.
-Wiring,10,J2 + J8 mates,"Crimp contacts, three battery and seven OLED",JST SPH-002T-P0.5S,,For AWG 24–30 and 0.8–1.5 mm insulation OD; match actual leads. Subtract contacts supplied with prewired plugs.
-Wiring,1,OLED loom,Set of seven flexible insulated leads,Cut to fitted length,,Solder to OLED pads. Leave enough slack to lift lid and unplug J8.
-Storage,1,J7 media,microSD logging card,Select compatible capacity and format,,Choose media rated for the cooler temperature.
-Sensors,2,J3,Type T thermocouple probe with free leads,"Select probe length, tip and sheath",,Use thermocouple-grade leads to the terminals and check conductor size.
-Sensors,1,J5,350 ohm three-wire quarter-bridge strain gauge,Select gauge length and backing for substrate,,Include compatible gauge adhesive and lead protection.
-Printed,1,Base,Rev D Slim Base,Base.stl,,Print as one matched enclosure set.
-Printed,1,Lid,Rev D Slim Lid,Lid.stl,,Print as one matched enclosure set.
-Printed,1,Battery-guard,Rev D Slim Battery-guard,Battery-guard.stl,,Print as one matched enclosure set.
-Printed,1,Record-button,Rev D Slim Record-button,Record-button.stl,,Print as one matched enclosure set.
-Fasteners,4,Guard,Mounting screw,M2.5 x 6 mm,,"90 degree countersunk, seat flush"
-Fasteners,2,Rear PCB,Mounting screw,M3 x 6 mm,,Pan head
-Fasteners,2,Front lid + PCB,Mounting screw,M3 x 18 mm,,90 degree countersunk
-Fasteners,2,Rear lid,Mounting screw,M2.5 x 8 mm,,90 degree countersunk
-Fasteners,4,OLED posts,Mounting screw,M2 x 5 mm,,Head <=3.8 mm diameter and <=1.6 mm high
-Retention,1,Battery floor,Pack mounting pad,42 x 26 x 0.3 mm,,"Select pack-approved adhesive compatible with wrapper, print and cold exposure."
-Retention,1,Battery anchor,Flexible protective sleeve,Fit to battery lead bundle,,Size for leads and anchor.
-Retention,1,Battery anchor,Narrow cable tie,Fit to printed slots,,Secure sleeved lead bundle.
-Retention,2,Probe exits,External cable ties,One per bundle,,Suggested quantity to restrain the two external bundles at the wall slots.
-Accessory,1,USB,USB-C data and charge cable,Select to match host,,Reusable external accessory.
+﻿Assembly,Qty per logger,Reference / location,Part or schematic value,Manufacturer part / selection,KiCad footprint,Purchasing or assembly note,LCSC Part #,Parts catalogue
+PCB assembly,1,C1,1u / 10V,CL10A105KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C15849,https://jlcpcb.com/partdetail/16531-CL10A105KB8NNNC/C15849
+PCB assembly,2,"C2, C3",4.7u / 10V,CL10A475KO8NNNC,Capacitor_SMD:C_0603_1608Metric,,C19666,https://jlcpcb.com/partdetail/20375-CL10A475KO8NNNC/C19666
+PCB assembly,1,D1,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,,C7519,https://jlcpcb.com/partdetail/STMicroelectronics-USBLC62SC6/C7519
+PCB assembly,1,J1,USB4105,USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,,C3020560,https://jlcpcb.com/partdetail/3542626-USB4105_GFA/C3020560
+PCB assembly,1,J2,1S / 10k NTC,S3B-PH-K-S(LF)(SN),Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,"Side entry, socket faces rear wall.",C157929,https://jlcpcb.com/partdetail/JST-S3B_PH_K_S_LF_SN/C157929
+PCB assembly,2,"R1, R2",5.1k 1%,0603WAF5101T5E,Resistor_SMD:R_0603_1608Metric,,C23186,https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186
+PCB assembly,1,R3,3.57k / 250 mA,WR06X3571FTL,Resistor_SMD:R_0603_1608Metric,,C170572,https://jlcpcb.com/partdetail/Walsin_TechCorp-WR06X3571FTL/C170572
+PCB assembly,1,R4,3.24k,AR03FTC3241,Resistor_SMD:R_0603_1608Metric,,C234506,https://jlcpcb.com/partdetail/VikingTech-AR03FTC3241/C234506
+PCB assembly,1,R5,68k,0603WAF6802T5E,Resistor_SMD:R_0603_1608Metric,,C23231,https://jlcpcb.com/partdetail/23958-0603WAF6802T5E/C23231
+PCB assembly,3,"R6, R9, R28",100k,0603WAF1003T5E,Resistor_SMD:R_0603_1608Metric,,C25803,https://jlcpcb.com/partdetail/26546-0603WAF1003T5E/C25803
+PCB assembly,13,"R7, R8, R12, R13, R14, R15, R29, R30, R31, R32, R33, R34, R35",10k,0603WAF1002T5E,Resistor_SMD:R_0603_1608Metric,,C25804,https://jlcpcb.com/partdetail/26547-0603WAF1002T5E/C25804
+PCB assembly,1,U1,BQ24074RGT,BQ24074RGTR,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,,C54313,https://jlcpcb.com/partdetail/TexasInstruments-BQ24074RGTR/C54313
+PCB assembly,9,"C4, C10, C12, C16, C18, C20, C23, C26, C28",100n,CL10B104KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C1591,https://jlcpcb.com/partdetail/1943-CL10B104KB8NNNC/C1591
+PCB assembly,2,"C5, C6",10u / 10V,CL31A106KAHNNNE,Capacitor_SMD:C_1206_3216Metric,,C9807,https://jlcpcb.com/partdetail/10337-CL31A106KAHNNNE/C9807
+PCB assembly,3,"C7, C8, C9",22u / 10V,CL31A226KAHNNNE,Capacitor_SMD:C_1206_3216Metric,,C12891,https://jlcpcb.com/partdetail/13537-CL31A226KAHNNNE/C12891
+PCB assembly,1,L1,1.5uH / Isat ≥4A,SRN6045TA-1R5Y,Inductor_SMD:L_Bourns_SRN6045TA,"1.5 uH; 7 A typical RMS, 12 A typical saturation.",C2042232,https://jlcpcb.com/partdetail/BOURNS-SRN6045TA1R5Y/C2042232
+PCB assembly,1,SW1,MAIN POWER,JS102011SAQN,Button_Switch_SMD:SW_SPDT_CK_JS102011SAQN,Native actuator projects through Rev D front opening.,C221660,https://jlcpcb.com/partdetail/CK-JS102011SAQN/C221660
+PCB assembly,1,U2,TPS63021DSJ,TPS63021DSJT,Logger:TI_DSJ_R-PVSON-N14,,C2070616,https://jlcpcb.com/partdetail/TexasInstruments-TPS63021DSJT/C2070616
+PCB assembly,1,U3,MAX17048G,MAX17048G+T10,Package_DFN_QFN:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm,,C2682616,https://jlcpcb.com/partdetail/2777647-MAX17048GT10/C2682616
+PCB assembly,2,"C11, C27",10u,CL31A106KAHNNNE,Capacitor_SMD:C_1206_3216Metric,,C9807,https://jlcpcb.com/partdetail/10337-CL31A106KAHNNNE/C9807
+PCB assembly,1,C13,1u,CL10A105KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C15849,https://jlcpcb.com/partdetail/16531-CL10A105KB8NNNC/C15849
+PCB assembly,2,"R10, R11",22R,0603WAF220JT5E,Resistor_SMD:R_0603_1608Metric,,C23345,https://jlcpcb.com/partdetail/24078-0603WAF220JT5E/C23345
+PCB assembly,1,SW2,REC / STOP,PTS810SJG250SMTRLFS,Button_Switch_SMD:SW_SPST_PTS810,2.5 mm top-actuated switch for printed plunger.,C221895,https://jlcpcb.com/partdetail/CK-PTS810SJG250SMTRLFS/C221895
+PCB assembly,1,SW3,BOOT,PTS810SJG250SMTRLFS,Button_Switch_SMD:SW_SPST_PTS810,,C221895,https://jlcpcb.com/partdetail/CK-PTS810SJG250SMTRLFS/C221895
+PCB assembly,1,SW4,RESET,PTS810SJG250SMTRLFS,Button_Switch_SMD:SW_SPST_PTS810,,C221895,https://jlcpcb.com/partdetail/CK-PTS810SJG250SMTRLFS/C221895
+PCB assembly,1,U4,ESP32-S3-WROOM-1-N8,ESP32-S3-WROOM-1-N8,Logger:ESP32-S3-WROOM-1_Edge,,C2913198,https://jlcpcb.com/partdetail/3198296-ESP32_S3_WROOM_1N8/C2913198
+PCB assembly,1,C14,100n / VDD,CL10B104KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C1591,https://jlcpcb.com/partdetail/1943-CL10B104KB8NNNC/C1591
+PCB assembly,1,C15,100n / IO_VDD,CL10B104KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C1591,https://jlcpcb.com/partdetail/1943-CL10B104KB8NNNC/C1591
+PCB assembly,2,"R16, R17",4.7k,0603WAF4701T5E,Resistor_SMD:R_0603_1608Metric,,C23162,https://jlcpcb.com/partdetail/23889-0603WAF4701T5E/C23162
+PCB assembly,1,U5,KX134-1211,KX134-1211,Package_LGA:Kionix_LGA-12_2x2mm_P0.5mm_LayoutBorder2x4y,,C2157908,https://jlcpcb.com/partdetail/ROHMSemicon-KX1341211/C2157908
+PCB assembly,1,U6,SHT45-AD1F-R2,SHT45-AD1F-R2,Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad,,C5360602,https://jlcpcb.com/partdetail/Sensirion-SHT45_AD1FR2/C5360602
+PCB assembly,3,"C17, C19, C21",100n differential,CL10B104KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C1591,https://jlcpcb.com/partdetail/1943-CL10B104KB8NNNC/C1591
+PCB assembly,4,"FB1, FB2, FB3, FB4",FB / 600R @100MHz,BLM18AG601SN1D,Inductor_SMD:L_0603_1608Metric,,C19330,https://jlcpcb.com/partdetail/MurataElectronics-BLM18AG601SN1D/C19330
+PCB assembly,1,J3,WAGO 2601-1104,2601-1104,TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1104_1x04_P3.50mm_Horizontal,"Right-angle through-hole, 4 poles, two Type T probes.",C7472748,https://jlcpcb.com/partdetail/WAGO-26011104/C7472748
+PCB assembly,2,"U7, U8",MCP9600,MCP9600-E/MX,Package_DFN_QFN:QFN-20-1EP_5x5mm_P0.65mm_EP3.35x3.35mm,,C220851,https://jlcpcb.com/partdetail/MicrochipTech-MCP9600_EMX/C220851
+PCB assembly,1,C24,100n / AVDD,CL10B104KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C1591,https://jlcpcb.com/partdetail/1943-CL10B104KB8NNNC/C1591
+PCB assembly,1,C25,100n / DVDD,CL10B104KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C1591,https://jlcpcb.com/partdetail/1943-CL10B104KB8NNNC/C1591
+PCB assembly,1,J5,WAGO 2601-1103,2601-1103,TerminalBlock_WAGO:TerminalBlock_WAGO_2601-1103_1x03_P3.50mm_Horizontal,"Right-angle through-hole, 3 poles, gauge EXC/SENSE/RET.",C7472698,https://jlcpcb.com/partdetail/WAGO-26011103/C7472698
+PCB assembly,3,"R18, R19, R20",350R / 0.05%,Y1636350R000T9W,Resistor_SMD:R_0603_1608Metric,"350 ohm, 0.01%, 0.2 ppm/K. Zero catalogue stock at check. Obtain a sourcing quote before release.",C4240943,https://jlcpcb.com/partdetail/VishayIntertech-Y1636350R000T9W/C4240943
+PCB assembly,2,"R21, R22",100R,0603WAF1000T5E,Resistor_SMD:R_0603_1608Metric,,C22775,https://jlcpcb.com/partdetail/23502-0603WAF1000T5E/C22775
+PCB assembly,1,U9,ADS1232IPW,ADS1232IPWR,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,,C27919,https://jlcpcb.com/partdetail/TexasInstruments-ADS1232IPWR/C27919
+PCB assembly,1,J7,DM3AT,DM3AT-SF-PEJM5,Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5,,C114218,https://jlcpcb.com/partdetail/HRS_Hirose-DM3AT_SFPEJM5/C114218
+PCB assembly,1,J8,SSD1306 OLED harness,B8B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,"Top entry, OLED harness.",C157974,https://jlcpcb.com/partdetail/JST-B8B_PH_K_S_LF_SN/C157974
+Fabrication,1,PCB,Rev D bare board,MouldLogger-RevD.kicad_pcb,,"Four-layer, 1.6 mm; confirm via-in-pad process with fabricator.",,
+Display,1,OLED,0.96 inch 128 x 64 SSD1306 OLED,"Adafruit 326, STEMMA QT revision",,Open display jumpers J1 and J2 for SPI; mount to lid.,,
+Power,1,Battery,Protected 1S 4.2 V full-charge pouch pack with 10k NTC,Select pack within 50 x 34 x 7 mm envelope,,"Verify wrapped dimensions, right-side leads, approved mounting, -10 C discharge and charge limits, 250 mA charge compatibility, NTC curve and required capacity.",,
+Wiring,1,J2 mate,3-way PH housing,JST PHR-3,,"Count once if supplied with pack. Pin 1 BAT+, 2 NTC, 3 GND.",,
+Wiring,1,J8 mate,8-way PH housing,JST PHR-8,,Seven populated cavities. Leave cavity 8 empty.,,
+Wiring,10,J2 + J8 mates,"Crimp contacts, three battery and seven OLED",JST SPH-002T-P0.5S,,For AWG 24–30 and 0.8–1.5 mm insulation OD; match actual leads. Subtract contacts supplied with prewired plugs.,,
+Wiring,1,OLED loom,Set of seven flexible insulated leads,Cut to fitted length,,Solder to OLED pads. Leave enough slack to lift lid and unplug J8.,,
+Storage,1,J7 media,microSD logging card,Select compatible capacity and format,,Choose media rated for the cooler temperature.,,
+Sensors,2,J3,Type T thermocouple probe with free leads,"Select probe length, tip and sheath",,Use thermocouple-grade leads to the terminals and check conductor size.,,
+Sensors,1,J5,350 ohm three-wire quarter-bridge strain gauge,Select gauge length and backing for substrate,,Include compatible gauge adhesive and lead protection.,,
+Printed,1,Base,Rev D Slim Base,Base.stl,,Print as one matched enclosure set.,,
+Printed,1,Lid,Rev D Slim Lid,Lid.stl,,Print as one matched enclosure set.,,
+Printed,1,Battery-guard,Rev D Slim Battery-guard,Battery-guard.stl,,Print as one matched enclosure set.,,
+Printed,1,Record-button,Rev D Slim Record-button,Record-button.stl,,Print as one matched enclosure set.,,
+Fasteners,4,Guard,Mounting screw,M2.5 x 6 mm,,"90 degree countersunk, seat flush",,
+Fasteners,2,Rear PCB,Mounting screw,M3 x 6 mm,,Pan head,,
+Fasteners,2,Front lid + PCB,Mounting screw,M3 x 18 mm,,90 degree countersunk,,
+Fasteners,2,Rear lid,Mounting screw,M2.5 x 8 mm,,90 degree countersunk,,
+Fasteners,4,OLED posts,Mounting screw,M2 x 5 mm,,Head <=3.8 mm diameter and <=1.6 mm high,,
+Retention,1,Battery floor,Pack mounting pad,42 x 26 x 0.3 mm,,"Select pack-approved adhesive compatible with wrapper, print and cold exposure.",,
+Retention,1,Battery anchor,Flexible protective sleeve,Fit to battery lead bundle,,Size for leads and anchor.,,
+Retention,1,Battery anchor,Narrow cable tie,Fit to printed slots,,Secure sleeved lead bundle.,,
+Retention,2,Probe exits,External cable ties,One per bundle,,Suggested quantity to restrain the two external bundles at the wall slots.,,
+Accessory,1,USB,USB-C data and charge cable,Select to match host,,Reusable external accessory.,,
