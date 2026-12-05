@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Logger")(type "KiCad")(uri "${KIPRJMOD}/Logger.kicad_sym")(options "")(descr "Logger schematic symbols"))
+)
