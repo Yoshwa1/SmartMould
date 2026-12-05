@@ -1,9 +1,9 @@
-﻿Comment,Designator,Footprint,LCSC Part #,Manufacturer,MPN,Quantity per PCB,Catalogue URL
+Comment,Designator,Footprint,LCSC Part #,Manufacturer,MPN,Quantity per PCB,Catalogue URL
 CL10A105KB8NNNC,"C1, C13",C_0603_1608Metric,C15849,Samsung Electro-Mechanics,CL10A105KB8NNNC,2,https://jlcpcb.com/partdetail/16531-CL10A105KB8NNNC/C15849
 CL10A475KO8NNNC,"C2, C3",C_0603_1608Metric,C19666,Samsung Electro-Mechanics,CL10A475KO8NNNC,2,https://jlcpcb.com/partdetail/20375-CL10A475KO8NNNC/C19666
 USBLC6-2SC6,D1,SOT-23-6,C7519,STMicroelectronics,USBLC6-2SC6,1,https://jlcpcb.com/partdetail/STMicroelectronics-USBLC62SC6/C7519
 USB4105-GF-A,J1,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,C3020560,Global Connector Technology,USB4105-GF-A,1,https://jlcpcb.com/partdetail/3542626-USB4105_GFA/C3020560
-532610371,J2,Molex_PicoBlade_53261-0371_1x03-1MP_P1.25mm_Horizontal,C293630,Molex,532610371,1,https://www.lcsc.com/product-detail/C293630.html
+22057035,J2,Molex_SPOX_5268-03A_1x03_P2.50mm_Horizontal,C185225,Molex,22057035,1,https://jlcpcb.com/partdetail/MOLEX-22057035/C185225
 0603WAF5101T5E,"R1, R2",R_0603_1608Metric,C23186,UNI-ROYAL(Uniroyal Elec),0603WAF5101T5E,2,https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186
 WR06X3571FTL,R3,R_0603_1608Metric,C170572,Walsin Tech Corp,WR06X3571FTL,1,https://jlcpcb.com/partdetail/Walsin_TechCorp-WR06X3571FTL/C170572
 AR03FTC3241,R4,R_0603_1608Metric,C234506,Viking Tech,AR03FTC3241,1,https://jlcpcb.com/partdetail/VikingTech-AR03FTC3241/C234506

@@ -1,7 +1,15 @@
-# Narrow logger prototype
+# Smart Mould Logger · Compact Rev B
 
-57.2 x 34 mm four-layer PCB. All fitted components are on top. The matching two-piece PA11 enclosure measures 68.5 x 39 x 26 mm. J2 accepts the protected Akyga AKY0833 three-wire pack. Connect the Adafruit 4440 OLED to J8. Assemble the three PCB screws through the board into the upper half.
+Four-layer PCB, 57.2 × 36.5 mm including the vented sensor tab. Parts mount on the top. The back silkscreen identifies the board as Smart Mould Logger and carries Josh Ryley's name. The 3.7 V BAK LP-443440-1S-3 has a 5264 three-position plug, protected cell and 10 kΩ NTC. J2 is a Molex 22-05-7035 (5268-03A) 2.50 mm right-angle through-hole header. The 250 mA charger setting is below the pack's 280 mA standard and 560 mA maximum charge currents. Firmware and the J8 I²C OLED interface carry over.
 
-KiCad 10 ERC and DRC with schematic parity passed. USB impedance and signal quality, cold-charge inhibition, vibration and enclosed antenna performance require prototype testing. The antenna tip has 0.55 mm nominal clearance to plastic. The PCB takes a corner relief by the second M3 insert.
+| J2 contact | Lead | Net |
+| --- | --- | --- |
+| 1 | Red | BAT_1S |
+| 2 | Yellow | PACK_NTC, to charger TS |
+| 3 | Black | GND |
 
-Use the files in Assembly-quote together for top-side PCBA. Battery, OLED module and cable, housing hardware, insulating sheet and microSD card are separate from the PCB assembly.
+Polarity follows the pack drawing (red on the left with the terminal windows visible and wires down), matched against the Molex cavity-number drawing. Verify the supplied pack on first assembly. [BAK pack drawing and ratings](https://www.farnell.com/datasheets/1666649.pdf) · [Molex cavity numbering](https://media.distrelec.com/Web/Downloads/_d/wg/5037-5043_eng_dwg.pdf) · [Header](https://www.molex.com/en-us/products/part-detail/0022057035)
+
+Upload all three Rev B files from [Assembly-quote](Assembly-quote) for a 4-layer, 1.6 mm, single-design PCB with **top-side Standard assembly including through-hole J2**. Verify all 58 fitted references at parts matching. J2 uses C185225, with the placement origin at its middle pin and 90° library rotation. The SHT45 sits on the short front tab. Check pin 1 and the side-entry direction in the assembly preview. Fresh KiCad ERC, DRC and schematic parity checks passed, with no unconnected pads. The fabrication archive includes independent PTH and NPTH drills and the bottom silkscreen.
+
+First-article checks include power polarity, charge current, charge inhibition outside 0–45 °C, sensor readings, USB transfer, radio range and vibration. The pack is rated for discharge from −20 to +60 °C; usable recording time at −10 °C requires measurement. [Enclosure and fit](../enclosure/Assembly.md) · [UK parts for two loggers](../enclosure/UK-shopping-list.md)

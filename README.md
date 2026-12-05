@@ -2,9 +2,11 @@
 
 A battery-powered ESP32-S3 logger that records how a mould moves and the temperature and humidity of the air around it. Press the housing button to record a run to microSD, then download the CSV over USB or Bluetooth.
 
-![Exploded view of the upper shell, OLED, PCB, PET guard, Akyga battery and tray](enclosure/images/exploded.png)
+![Exploded view of the upper shell, OLED, PCB, printed guard, BAK battery and tray](enclosure/images/exploded.png)
 
-**57.2 × 34 mm PCB** · **68.5 × 39 × 26 mm enclosure** · **Four copper layers** · **Top-side assembly**
+**57.2 × 36.5 mm PCB** · **71 × 43.6 × 26 mm enclosure** · **Four copper layers** · **Top-side assembly**
+
+**Rev B, UK battery build.** The [two-logger UK shopping list](enclosure/UK-shopping-list.md) covers all loose parts. Rev B requires the new board and enclosure. The [original Akyga revision](https://github.com/Yoshwa1/smartmould-compact/tree/4960393) has a different battery connector.
 
 ## Explore the design
 
@@ -19,21 +21,23 @@ A battery-powered ESP32-S3 logger that records how a mould moves and the tempera
 
 ![Closed enclosure showing the OLED window, integral button and side access openings](enclosure/images/assembled.png)
 
-The upper half carries the logger PCB and the 128 × 32 Adafruit 4440 OLED. The display connects to J8 over I²C. The lower half holds the three-wire Akyga AKY0833 battery, which plugs into J2. A separate 0.4 mm PET guard slides under the tray rails. Two diagonal M3 × 14 screws close the housing and engage inserts in the upper half.
+The upper half carries the logger PCB and the 128 × 32 Adafruit 4440 OLED. The display connects to J8 over I²C. The lower half holds the three-wire BAK LP-443440-1S-3 battery, which plugs into J2. A printed insulating guard sits above the pack. Four tabs capture it when the housing closes. Two diagonal M3 × 14 screws close the housing and engage inserts in the upper half.
 
-**Print files** · [Electronics half (STL)](enclosure/Quote/Narrow-Electronics-half.stl) · [Battery tray (STL)](enclosure/Quote/Narrow-Battery-tray.stl) · [M3 insert drawing (PDF)](enclosure/Quote/Narrow-Electronics-half-M3.pdf)
+**Print files** · [Electronics half (STL)](enclosure/Quote/Compact-B-electronics-half.stl) · [Battery tray (STL)](enclosure/Quote/Compact-B-battery-tray.stl) · [Battery guard (STL)](enclosure/Quote/Compact-B-battery-guard.stl) · [M3 insert drawing (PDF)](enclosure/Quote/Compact-B-electronics-half-M3.pdf)
 
-The exploded view uses the print geometry and KiCad board model. The OLED and battery are represented by their envelopes. Cables and screws are omitted for visibility.
+The exploded view uses the print geometry and KiCad board model. The OLED, battery and J2 header are represented by dimensional envelopes. Some board components have no library 3D model. Cables and screws are omitted for visibility.
 
 ## PCB gallery
 
 ![Populated top of the PCB showing the ESP32 module, USB port and microSD socket](pcb/images/pcb-3d.png)
 
+![Rear legend plotted from the fabrication Gerber](pcb/images/rear-legend.png)
+
 | Top copper and silkscreen | Bottom copper and board outline |
 | --- | --- |
 | ![Top copper layout](pcb/images/top-copper.svg) | ![Bottom copper layout](pcb/images/bottom-copper.svg) |
 
-The corner relief leaves room for the diagonal insert boss. The top-side assembly includes the KX134-1211 accelerometer and the SHT45-AD1F-R2 ambient sensor. The OLED and its cable, battery, microSD card, PET guard and fasteners are fitted separately. [PCB design notes](pcb/DESIGN.md)
+The corner relief leaves room for the diagonal insert boss. The top-side assembly includes the KX134-1211 accelerometer and the SHT45-AD1F-R2 ambient sensor. The OLED and its cable, battery, microSD card, printed guard and fasteners are fitted separately. [PCB design notes](pcb/DESIGN.md)
 
 ## Schematic gallery
 
