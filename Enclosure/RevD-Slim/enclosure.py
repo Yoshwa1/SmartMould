@@ -33,9 +33,10 @@ def pilot(x,y,bottom,top,outer,inner,depth):
 
 TERMINAL_OPENINGS = [(32.5,51.6), (14.,29.6)]
 
-def case():
-    shell=rounded(0,FRONT,0,WIDTH,DEPTH,SEAM,4)-rounded(WALL,2.6,FLOOR,85.8-WALL,71-2.6,SEAM,2)
-    for x,y in REAR_SCREWS:
+def case(outline=None, front_face=FRONT, rear_screws=REAR_SCREWS, guard_screws=GUARD_SCREWS):
+    outer = rounded(0,FRONT,0,WIDTH,DEPTH,SEAM,4) if outline is None else outline.extrude(SEAM)
+    shell=outer-rounded(WALL,2.6,FLOOR,85.8-WALL,71-2.6,SEAM,2)
+    for x,y in rear_screws:
         shell+=pilot(x,y,0,SEAM,3.75,1.05,8)
     for x in (5,68):
         for y in (4,56):
@@ -44,7 +45,7 @@ def case():
     shell-=box(-1,PCB_Y+46-7.6,PCB_TOP-.65,5,15.2,6)
     shell-=box(-1,PCB_Y+22-9,PCB_TOP-.75,5,18,5.8)
     # Finger access to the board switch, including the body nose and both stops.
-    shell-=box(10,FRONT-1,PCB_TOP-.5,14,4,6)
+    shell-=box(10,front_face-1,PCB_TOP-.5,14,4+FRONT-front_face,6)
     # Rounded side stops leave the lead exit open on the right.
     bx,by=CELL_CENTRE
     x0,x1=bx-CELL_X/2-.9,bx+CELL_X/2+.9
@@ -54,7 +55,7 @@ def case():
     shell+=rounded(x0-1.5,y0,FLOOR-.2,1.5,y1-y0,4,.65)
     for y in (y0,y1-6):
         shell+=rounded(x1,y,FLOOR-.2,1.5,6,4,.65)
-    for x,y in GUARD_SCREWS:
+    for x,y in guard_screws:
         shell+=pilot(x,y,0,GUARD_UNDERSIDE,3.0,1.05,6)
     # Transverse cable-tie passage above the floor, outside the pouch envelope.
     anchor=rounded(70,30.7,FLOOR-.1,8,5,4,1)
@@ -67,7 +68,7 @@ def case():
             shell-=box(WIDTH-WALL-1,y-1.8,PCB_TOP-5.0,WALL+2,3.6,2)
     # Local reading direction follows the viewer facing each wall.
     for word, x, y, z, angle in [
-        ('POWER', 17, FRONT, 10.8, 0),
+        ('POWER', 17, front_face, 10.8, 0),
         ('USB-C', 0, PCB_Y+46, 9.8, -90),
         ('MICRO SD', 0, PCB_Y+22, 9.8, -90),
         ('TEMP', WIDTH, 42.05, 5.5, 90),
@@ -116,9 +117,10 @@ def lettering(word, height=3.0):
                     section += CrossSection.batch_hull(ends)
     return section.extrude(.55).translate((0,0,-.45))
 
-def lid():
-    plate=rounded(0,FRONT,SEAM,WIDTH,DEPTH,LID,4)
-    for x,y in REAR_SCREWS:
+def lid(outline=None, rear_screws=REAR_SCREWS, service_key_shift=0):
+    plate=(rounded(0,FRONT,SEAM,WIDTH,DEPTH,LID,4) if outline is None
+           else outline.extrude(LID).translate((0,0,SEAM)))
+    for x,y in rear_screws:
         plate-=cylinder(x,y,SEAM-1,1.45,LID+2)
         plate-=Manifold.cylinder(1.2,1.4,2.6,circular_segments=48).translate((x,y,SEAM+LID-1.19))
     # Front lid fasteners also retain the PCB against the base posts.
@@ -152,7 +154,7 @@ def lid():
     # Service key reads upright when the removed lid is turned over.
     for word,x,y in [('J2 BAT',22,69), ('J8 OLED',49,69),
                      ('SW3 BOOT',22,63), ('SW4 RESET',49,63)]:
-        plate -= lettering(word,2.6).rotate((180,0,0)).translate((x,y,SEAM))
+        plate -= lettering(word,2.6).rotate((180,0,0)).translate((x+service_key_shift,y,SEAM))
     for x in (29.5,32.5,35.5,38.5):
         plate-=rounded(x-.75,3.5,SEAM-1,1.5,7.4,LID+2,.74)
     # Sleeve guides the button. A flange on the plunger retains it in the lid.
