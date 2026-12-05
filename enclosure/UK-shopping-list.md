@@ -29,4 +29,4 @@ Two sets of black MJF PA11-HP nylon parts came to £19.09 across three lines. Th
 
 The dated manufacturing subtotal was **£152.87** before shipping, coupons and any checkout taxes. Shipping and delivery estimates vary by destination and order date.
 
-The four-sided B2 shell replaces the two earlier shell halves. On 5 December 2026 the basket showed £11.52 for two B2 electronics halves with four installed M3 inserts, £10.15 for two B2 trays and £2.09 for the two original Rev B guards. Select the two B2 filenames and the original guard for this build.
+The four-sided B2 shell replaces the two earlier shell halves. On 5 December 2026 the basket showed £11.52 for two B2 electronics halves with four installed M3 inserts, £10.15 for two B2 trays and £2.09 for the two original Rev B guards. The reinforced B3 electronics half now supersedes the B2 electronics half. Use the B3 electronics half and its M3 drawing, B2 tray and original Rev B guard. JLC quoted £11.59 for two black PA11 B3 halves including two fitted inserts per half.

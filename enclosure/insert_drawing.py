@@ -4,14 +4,14 @@ from reportlab.pdfgen.canvas import Canvas
 import json
 HERE=Path(__file__).resolve().parent
 def write_drawing():
-    sheet=Canvas(str(HERE/'Quote/Compact-B2-electronics-half-M3.pdf'),pagesize=A4)
+    sheet=Canvas(str(HERE/'Quote/Compact-B3-electronics-half-M3.pdf'),pagesize=A4)
     sheet.setTitle('Smart Mould Logger | Rev B housing inserts')
     def label(x,y,size,txt,bold=False):
         sheet.setFont('Helvetica-Bold' if bold else 'Helvetica',size)
         sheet.drawString(x,y,txt)
     label(46,775,22,'Smart Mould Logger',True)
-    label(46,745,14,'Rev B2 electronics half  /  M3 insert installation')
-    label(46,710,11,'Compact-B2-electronics-half.stl    |    Open seam facing the viewer    |    Dimensions in mm')
+    label(46,745,14,'Rev B3 electronics half  /  M3 insert installation')
+    label(46,710,11,'Compact-B3-electronics-half.stl    |    Open seam facing the viewer    |    Dimensions in mm')
     ox,oy,k=59,370,6.4
     for ring in json.loads((HERE/'seam-outline.json').read_text()):
         path=sheet.beginPath()
@@ -28,7 +28,7 @@ def write_drawing():
         'Bore centres (X, Y): (1) 7.30, 6.80 mm     (2) 66.45, 36.45 mm.',
         'Blind bore diameter 3.80 mm, depth 7.00 mm. Entry diameter 5.60 mm, depth 0.80 mm.',
         'Boss outside diameter 8.60 mm. Leave all seven M2 nut pockets and holes plain.',
-        'Upper part footprint 71.0 x 43.6 mm. Issue B2. Units mm. View not to scale.']):
+        'Upper part footprint 71.0 x 43.6 mm. Issue B3. Units mm. View not to scale.']):
         label(46,299-i*24,10,line)
     sheet.showPage();sheet.save()
 if __name__=='__main__':write_drawing()

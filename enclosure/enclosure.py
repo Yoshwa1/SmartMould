@@ -62,6 +62,10 @@ def nut_pocket(x,y):
     # DIN 934 M2, 4 mm across flats, entered from outside the roof.
     return M.cylinder(2.1,4.25/3**0.5,circular_segments=6).translate((x,y,24.10))
 
+def nut_seat(x,y):
+    # The hex corners need a continuous bearing floor inside the roof.
+    return M.cylinder(1.6,3.05,circular_segments=6).translate((x,y,22.55))
+
 def upper():
     part=shell(SEAM,TOP-SEAM)-inside(SEAM-.1,ROOF-SEAM+.1)
     for x,y in INSERTS:
@@ -70,12 +74,15 @@ def upper():
         part-=post(x,y,SEAM-.01,2.8,.81)
     for x,y in BOARD:
         part+=post(x,y,PCB+1.6,2.2,ROOF-PCB-1.55)
+        part+=nut_seat(x,y)
         part-=post(x,y,PCB+1.55,1.12,12)
         part-=nut_pocket(x,y)
     # Independent side openings on three walls.
     part-=box(-3,10.7,PCB+.15,6,13,5.8)
     part-=box(16.1,-2.5,PCB+0.7,16.8,5.5,4.8)
-    part-=box(6.2,36,SEAM-.1,10.4,6,PCB+5.9-SEAM)
+    part-=box(6.2,36,SEAM-.1,8.9,6,PCB+5.9-SEAM)
+    # Recess the inner face for the fixed switch body while retaining the outer web.
+    part-=box(6.2,36,SEAM-.1,10.4,1.65,PCB+5.9-SEAM)
     for x in (17.9,20.5,23.1):part-=box(x,38.5,PCB+1.4,1.3,4,4.4)
     # OLED 4440 mounting pattern. Its physical PCB +Y points toward KiCad -Y.
     ox,oy=21,25.8
@@ -83,6 +90,7 @@ def upper():
     for x in (ox+2.54,ox+30.48):
         for y in (oy-2.54,oy-19.05):
             part+=post(x,y,22.3,2.25,1.8)
+            part+=nut_seat(x,y)
             part-=post(x,y,22.25,1.12,4)
             part-=nut_pocket(x,y)
     # A flush integral button. The slots leave the full 2 mm roof at the root.
@@ -98,7 +106,7 @@ if __name__=='__main__':
     rings=[ring.round(3).tolist() for ring in lid.slice(11.9).to_polygons()]
     (OUT.parent/"seam-outline.json").write_text(json.dumps(rings,separators=(",",":")))
     assert (base^lid).volume()<1e-5
-    for name,part in [('Compact-B2-battery-tray',base),('Compact-B2-electronics-half',lid),('Compact-B-battery-guard',shield)]:
+    for name,part in [('Compact-B2-battery-tray',base),('Compact-B3-electronics-half',lid),('Compact-B-battery-guard',shield)]:
         assert len(part.decompose())==1
         part=part.mirror((0,1,0))
         m=part.to_mesh()
