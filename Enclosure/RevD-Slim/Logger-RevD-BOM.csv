@@ -3,7 +3,7 @@ PCB assembly,1,C1,1u / 10V,CL10A105KB8NNNC,Capacitor_SMD:C_0603_1608Metric,,C158
 PCB assembly,2,"C2, C3",4.7u / 10V,CL10A475KO8NNNC,Capacitor_SMD:C_0603_1608Metric,,C19666,https://jlcpcb.com/partdetail/20375-CL10A475KO8NNNC/C19666
 PCB assembly,1,D1,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,,C7519,https://jlcpcb.com/partdetail/STMicroelectronics-USBLC62SC6/C7519
 PCB assembly,1,J1,USB4105,USB4105-GF-A,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,,C3020560,https://jlcpcb.com/partdetail/3542626-USB4105_GFA/C3020560
-PCB assembly,1,J2,1S / 10k NTC,S3B-PH-K-S(LF)(SN),Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,"Side entry, socket faces rear wall.",C157929,https://jlcpcb.com/partdetail/JST-S3B_PH_K_S_LF_SN/C157929
+PCB assembly,1,J2,AKY0833 / 53261-0371,532610371,Connector_Molex:Molex_PicoBlade_53261-0371_1x03-1MP_P1.25mm_Horizontal,"Rear-facing SMT PicoBlade. Pin 1 GND, 2 NTC, 3 BAT+.",C293630,https://www.lcsc.com/product-detail/C293630.html
 PCB assembly,2,"R1, R2",5.1k 1%,0603WAF5101T5E,Resistor_SMD:R_0603_1608Metric,,C23186,https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186
 PCB assembly,1,R3,3.57k / 250 mA,WR06X3571FTL,Resistor_SMD:R_0603_1608Metric,,C170572,https://jlcpcb.com/partdetail/Walsin_TechCorp-WR06X3571FTL/C170572
 PCB assembly,1,R4,3.24k,AR03FTC3241,Resistor_SMD:R_0603_1608Metric,,C234506,https://jlcpcb.com/partdetail/VikingTech-AR03FTC3241/C234506
@@ -44,10 +44,9 @@ PCB assembly,1,J7,DM3AT,DM3AT-SF-PEJM5,Connector_Card:microSD_HC_Hirose_DM3AT-SF
 PCB assembly,1,J8,SSD1306 OLED harness,B8B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,"Top entry, OLED harness.",C157974,https://jlcpcb.com/partdetail/JST-B8B_PH_K_S_LF_SN/C157974
 Fabrication,1,PCB,Rev D bare board,MouldLogger-RevD.kicad_pcb,,"Four-layer, 1.6 mm; confirm via-in-pad process with fabricator.",,
 Display,1,OLED,0.96 inch 128 x 64 SSD1306 OLED,"Adafruit 326, STEMMA QT revision",,Open display jumpers J1 and J2 for SPI; mount to lid.,,
-Power,1,Battery,Protected 1S 4.2 V full-charge pouch pack with 10k NTC,Select pack within 50 x 34 x 7 mm envelope,,"Verify wrapped dimensions, right-side leads, approved mounting, -10 C discharge and charge limits, 250 mA charge compatibility, NTC curve and required capacity.",,
-Wiring,1,J2 mate,3-way PH housing,JST PHR-3,,"Count once if supplied with pack. Pin 1 BAT+, 2 NTC, 3 GND.",,
+Power,1,Battery,3.7 V 560 mAh protected pouch with 10k NTC,Akyga AKY0833 (LP503040),,Includes Molex 51021-0300 plug and 80 mm leads. No adapter required. Charge at room temperature.,,https://elektronik.ropla.eu/pdf/stock/aky/aky0833.pdf
 Wiring,1,J8 mate,8-way PH housing,JST PHR-8,,Seven populated cavities. Leave cavity 8 empty.,,
-Wiring,10,J2 + J8 mates,"Crimp contacts, three battery and seven OLED",JST SPH-002T-P0.5S,,For AWG 24–30 and 0.8–1.5 mm insulation OD; match actual leads. Subtract contacts supplied with prewired plugs.,,
+Wiring,7,J8 mate contacts,OLED crimp contacts,JST SPH-002T-P0.5S,,Match wire insulation and gauge. Seven contacts for the OLED loom.,,
 Wiring,1,OLED loom,Set of seven flexible insulated leads,Cut to fitted length,,Solder to OLED pads. Leave enough slack to lift lid and unplug J8.,,
 Storage,1,J7 media,microSD logging card,Select compatible capacity and format,,Choose media rated for the cooler temperature.,,
 Sensors,2,J3,Type T thermocouple probe with free leads,"Select probe length, tip and sheath",,Use thermocouple-grade leads to the terminals and check conductor size.,,
