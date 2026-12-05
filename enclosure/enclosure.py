@@ -17,7 +17,7 @@ def post(x,y,z,r,h):
 def shape(x,y,z,w,d,h,r):
     return CrossSection.square((w-2*r,d-2*r)).offset(r,circular_segments=64).extrude(h).translate((x+r,y+r,z))
 def shell(z,h):
-    return shape(0,0,z,68.5,39,h,3.5) + shape(-2.5,23.8,z,8,8,h,2) + shape(15.5,33,z,11,8.6,h,2)
+    return shape(-2.5,-2,z,71,43.6,h,3.5)
 def inside(z,h):
     return shape(2,2,z,64.5,35,h,1.5) + shape(-.5,25.8,z,7,4,h,1) + shape(16.6,33,z,8.8,6.6,h,1)
 def tray():
@@ -73,9 +73,9 @@ def upper():
         part-=post(x,y,PCB+1.55,1.12,12)
         part-=nut_pocket(x,y)
     # Independent side openings on three walls.
-    part-=box(-1,10.7,PCB+.15,4,13,5.8)
-    part-=box(16.1,-1,PCB+0.7,16.8,4,4.8)
-    part-=box(6.2,36,SEAM-.1,10.4,4,PCB+5.9-SEAM)
+    part-=box(-3,10.7,PCB+.15,6,13,5.8)
+    part-=box(16.1,-2.5,PCB+0.7,16.8,5.5,4.8)
+    part-=box(6.2,36,SEAM-.1,10.4,6,PCB+5.9-SEAM)
     for x in (17.9,20.5,23.1):part-=box(x,38.5,PCB+1.4,1.3,4,4.4)
     # OLED 4440 mounting pattern. Its physical PCB +Y points toward KiCad -Y.
     ox,oy=21,25.8
@@ -98,7 +98,7 @@ if __name__=='__main__':
     rings=[ring.round(3).tolist() for ring in lid.slice(11.9).to_polygons()]
     (OUT.parent/"seam-outline.json").write_text(json.dumps(rings,separators=(",",":")))
     assert (base^lid).volume()<1e-5
-    for name,part in [('Compact-B-battery-tray',base),('Compact-B-electronics-half',lid),('Compact-B-battery-guard',shield)]:
+    for name,part in [('Compact-B2-battery-tray',base),('Compact-B2-electronics-half',lid),('Compact-B-battery-guard',shield)]:
         assert len(part.decompose())==1
         part=part.mirror((0,1,0))
         m=part.to_mesh()

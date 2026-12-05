@@ -28,3 +28,5 @@ On 5 December 2026, the basket priced five bare Rev B PCBs at £10.07 and Standa
 Two sets of black MJF PA11-HP nylon parts came to £19.09 across three lines. The pair of battery trays cost £8.58, the electronics halves with two fitted M3 inserts each cost £8.42, and the battery guards cost £2.09. Attach the M3 PDF to the electronics half and enter an insert quantity of two per part.
 
 The dated manufacturing subtotal was **£152.87** before shipping, coupons and any checkout taxes. Shipping and delivery estimates vary by destination and order date.
+
+The four-sided B2 shell replaces the two earlier shell halves. On 5 December 2026 the basket showed £11.52 for two B2 electronics halves with four installed M3 inserts, £10.15 for two B2 trays and £2.09 for the two original Rev B guards. Select the two B2 filenames and the original guard for this build.

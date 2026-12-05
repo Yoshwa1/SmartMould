@@ -23,7 +23,7 @@ A battery-powered ESP32-S3 logger that records how a mould moves and the tempera
 
 The upper half carries the logger PCB and the 128 × 32 Adafruit 4440 OLED. The display connects to J8 over I²C. The lower half holds the three-wire BAK LP-443440-1S-3 battery, which plugs into J2. A printed insulating guard sits above the pack. Four tabs capture it when the housing closes. Two diagonal M3 × 14 screws close the housing and engage inserts in the upper half.
 
-**Print files** · [Electronics half (STL)](enclosure/Quote/Compact-B-electronics-half.stl) · [Battery tray (STL)](enclosure/Quote/Compact-B-battery-tray.stl) · [Battery guard (STL)](enclosure/Quote/Compact-B-battery-guard.stl) · [M3 insert drawing (PDF)](enclosure/Quote/Compact-B-electronics-half-M3.pdf)
+**Print files** · [Electronics half (STL)](enclosure/Quote/Compact-B2-electronics-half.stl) · [Battery tray (STL)](enclosure/Quote/Compact-B2-battery-tray.stl) · [Battery guard (STL)](enclosure/Quote/Compact-B-battery-guard.stl) · [M3 insert drawing (PDF)](enclosure/Quote/Compact-B2-electronics-half-M3.pdf)
 
 The exploded view uses the print geometry and KiCad board model. The OLED, battery and J2 header are represented by dimensional envelopes. Some board components have no library 3D model. Cables and screws are omitted for visibility.
 
