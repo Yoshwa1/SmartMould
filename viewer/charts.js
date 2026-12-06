@@ -116,7 +116,7 @@ function drawCharts() {
         });
         table.replaceChildren(...entries);
     }
-    const hasMould=viewingSaved && savedHasMould;
+    const hasMould=viewingSaved ? savedHasMould : liveRows.some(row => row[8]!=='motion' && Number.isFinite(row[5]));
     const extra=chartElement('extra').value;
     chartElement('extraFigure').hidden=!viewingSaved || !extra;
     chartElement('extraCaption').textContent=chartElement('extra').selectedOptions[0].textContent;

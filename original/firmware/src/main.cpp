@@ -139,14 +139,19 @@ bool validAirWord(const uint8_t *word) {
     return crc == word[2];
 }
 
+#ifdef MOULD_LOGGER_REVB
+void exchange(uint8_t command, uint8_t *data, size_t count, bool reading);
+uint8_t readRegister(uint8_t address);
+void writeRegister(uint8_t address, uint8_t value);
+float axisG(const uint8_t *bytes);
+#endif
 } // namespace
+#ifdef MOULD_LOGGER_REVB
+#include "fast_motion.h"
+#endif
 #include "recording.h"
 namespace {
 void reportAir() {
-    static uint32_t previous = 0;
-    const uint32_t now = millis();
-    if (now - previous < 1000) return;
-    previous = now;
     logger::air = logger::humidity = "";
     Wire.beginTransmission(airAddress);
 #ifdef MOULD_LOGGER_REVB
@@ -339,6 +344,9 @@ void setup() {
     digitalWrite(accelSelect, HIGH);
     Serial.begin(115200);
     delay(200);
+#ifdef MOULD_LOGGER_REVB
+    logger::loadConfig();
+#endif
     beginDisplay();
     const BTStatus status = phone.begin("Smart Mould");
     if (!status) Serial.printf("Bluetooth startup failed: %s\n", status.toString());
@@ -351,12 +359,37 @@ void loop() {
 #ifdef MOULD_LOGGER_REVB
     serviceFrontPanel();
 #endif
-    if (int32_t(millis() - nextSample) < 0) { delay(1); return; }
-    nextSample = millis() + 200;
-    reportAir();
+    static uint32_t nextAir = 0;
+    static unsigned previousRun = 0;
+    const unsigned currentRun = logger::active ? logger::id : 0;
+    if (previousRun != currentRun) {
+        nextSample = nextAir = millis();
+        previousRun = currentRun;
+    }
 #ifndef MOULD_LOGGER_COMPACT
     reportThermocouples();
 #endif
+    if (int32_t(millis()-nextAir)>=0) {
+#ifdef MOULD_LOGGER_REVB
+        nextAir=millis()+1000/(currentRun ? logger::config.airHz : 1);
+        reportAir();
+        logger::row(",,,",true);
+#else
+        nextAir=millis()+1000;
+        reportAir();
+#endif
+    }
+#ifdef MOULD_LOGGER_REVB
+    if (fastMotion::armed) {
+        logger::drainMotion(millis()-logger::started,128);
+        if (fastMotion::armed && fastMotion::overrun.load()) logger::command("STOP",Serial);
+        delay(1);
+        return;
+    }
+#endif
+    if (int32_t(millis() - nextSample) < 0) { delay(1); return; }
+    nextSample = millis() + (logger::active ? logger::sampleInterval : 200);
+
     if (!ready) {
         readRegister(identity);  // Dummy transaction before first access on shared SPI.
         const uint8_t id = readRegister(identity);

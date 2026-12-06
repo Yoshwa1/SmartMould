@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartMould Compact · Recording studio</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Mould Logger · Recording studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef1ee;color:#172c2a;font:16px "Segoe UI",Arial,sans-serif}main{max-width:1100px;margin:auto;padding:40px 24px}header,.actions,.status,.values{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;margin:2px 0}header small{font-size:13px;color:#526c67}.stage{background:#112827;border-radius:16px;overflow:hidden;position:relative}.status{position:absolute;left:20px;top:18px;color:#fff;font-size:14px}.lamp{background:#a3b0af;border-radius:50%;width:9px;height:9px}.live{background:#69de9e}.demo{background:#ffcb75}canvas{display:block;width:100%;height:clamp(290px,46vh,490px)}button{font:600 15px inherit;font-family:inherit;font-size:15px;font-weight:600;padding:11px 17px;border-radius:8px;border:1px solid #b8c6bf;background:#fff;color:#173b35;cursor:pointer}button.primary{background:#155d4d;color:white;border-color:#155d4d}button:disabled{opacity:.55;cursor:wait}.values{gap:0;background:white;border-radius:12px;margin:14px 0;overflow:hidden}.values div{flex:1;min-width:90px;padding:14px 18px}.values span{display:block;color:#546961;font-size:13px}.values b{font-size:24px;font-variant-numeric:tabular-nums}p{line-height:1.5;color:#455b55;font-size:15px}.note{min-height:1.6em}footer{font-size:13px;color:#597069}
 [hidden]{display:none!important}main{max-width:1160px}.panel,details{background:white;padding:20px;border-radius:12px;margin:16px 0}h2{font-size:20px;margin:0 0 12px}.actions label{font-size:14px}select,input[type=number]{font:inherit;padding:8px;border:1px solid #abbcb6;border-radius:6px}fieldset{border:0;padding:0;margin:0}input[type=number]{width:95px}.status{position:static;color:#24483f}.status .lamp{background:#839790}.status .live{background:#148052}.status .demo{background:#d58b21}.chart{width:100%;height:148px}figure{margin:18px 0 0}figcaption{font-size:14px;font-weight:600}.tools{margin-top:16px}summary{cursor:pointer;font-weight:600}a{color:#155d4d}button:disabled{cursor:default}.legend{display:inline-flex;gap:14px}.legend b:before{content:'━ ';color:var(--ink)}.values{margin:6px 0}#note{margin:6px 0}#position{max-width:100%}
@@ -8,7 +8,7 @@ main{max-width:none;padding:12px clamp(12px,2vw,36px) 28px}header{margin-bottom:
 .plots{display:flex;flex-direction:column;flex:1;min-height:0;gap:10px}.plots figure{display:flex;flex-direction:column;flex:1;min-height:0;margin:0}.plots figure:first-child{flex:1.4}.plots canvas{flex:1;min-height:0;height:0}
 .tools{margin:0}.workspace p{margin:0}.filebar select{max-width:min(50vw,450px)}#fileStatus{font-size:14px;color:#455b55}.workspace button{padding:8px 12px}
 @media(max-width:650px){.workspace{height:auto;min-height:75dvh}.plots figure{flex:none!important}.plots canvas{flex:none;height:26vh}.filebar select{max-width:65vw}.filebar,.tools{gap:6px}}
-</style><link rel="stylesheet" href="studio.css"><main><header><div><h1>SmartMould <span>Compact</span></h1></div><div class="actions"><div class="status"><i id="lamp" class="lamp"></i><strong id="status" role="status">Disconnected</strong></div><button id="demo">Try demo</button><button id="ble">Connect Bluetooth</button><button id="usb" class="primary">Connect USB</button></div></header><nav aria-label="Workspace"><a href="#viewer" id="viewerTab">Viewer</a><a href="#compare" id="compareTab">Compare</a><a href="#settings" id="settingsTab">Settings</a></nav><div id="viewerPage">
+</style><link rel="stylesheet" href="studio.css"><main><header><div><h1>Smart Mould <span>Logger</span></h1></div><div class="actions"><div class="status"><i id="lamp" class="lamp"></i><strong id="status" role="status">Disconnected</strong></div><button id="demo">Try demo</button><button id="ble">Connect Bluetooth</button><button id="usb" class="primary">Connect USB</button></div></header><nav aria-label="Workspace"><a href="#viewer" id="viewerTab">Viewer</a><a href="#compare" id="compareTab">Compare</a><a href="#settings" id="settingsTab">Settings</a></nav><div id="viewerPage">
 <section class="panel workspace" aria-label="Recording viewer">
 <div class="actions filebar"><label for="source">Viewing</label><select id="source"><option value="live">Live readings</option><option value="sample" data-csv="sample-cooling.csv">Sample · Baseline shaker</option><option value="stronger" data-csv="sample-stronger-shaker.csv">Sample · Stronger shaker</option></select>
 <button id="openFiles" class="primary">Open CSV files…</button><input id="files" type="file" accept=".csv,text/csv" multiple hidden>
@@ -20,7 +20,7 @@ main{max-width:none;padding:12px clamp(12px,2vw,36px) 28px}header{margin-bottom:
 <button id="zoomIn">Zoom in</button><button id="zoomOut">Zoom out</button><button id="fit">Fit all</button></div><div id="viewerScroll" class="timeScroll" tabindex="0" role="region" aria-label="Scroll visible time window" hidden><div></div></div><p id="extent"></p></section>
 <details id="rangePanel"><summary>Sensor minimums and maximums in view</summary>
 <table><thead><tr><th>Channel</th><th>Minimum</th><th>Maximum</th></tr></thead><tbody id="rangeValues"></tbody></table></details><p id="note"></p>
-<section class="panel" id="recording"><h2>Recording</h2><p id="recState" role="status">Connect a logger to record to microSD.</p>
+<section class="panel" id="recording"><h2>Recording</h2><p id="recState" role="status">Connect a logger to record.</p>
 <div class="actions"><fieldset id="options" hidden disabled><div class="actions"><label>Accelerometer rate <select id="rate"><option>1</option><option selected>5</option><option>10</option><option>20</option></select> Hz</label>
 <label><input id="timed" type="checkbox"> Stop after</label><label><input aria-label="Recording length in seconds" id="seconds" type="number" required min="1" max="86400" step="1" value="60" disabled> seconds</label></div></fieldset><button class="primary" id="recStart" disabled>Start recording</button><button id="recStop" disabled>Stop</button></div><small id="compat"></small></section>
 <section id="recPanel" class="panel" hidden><h2>On the logger</h2><div class="actions"><select id="runs" aria-label="Saved recording"></select><button id="refreshRuns">Refresh</button><button id="getRun" disabled>View recording</button><a id="saveCsv" hidden>Export CSV</a></div><p id="progress" role="status"></p></section>
@@ -50,7 +50,7 @@ main{max-width:none;padding:12px clamp(12px,2vw,36px) 28px}header{margin-bottom:
 </div></section>
 <section class="sheet"><h3>Recording storage</h3><div class="fields">
 <label id="planLabel">Planned continuous recording (min) <input type="number" id="planMinutes" value="60" min="0.1" step="any"></label>
-<strong id="storageEstimate"></strong><p>Estimated CSV payload on microSD. Actual size varies with timestamps, signs and sensor values.</p></div></section>
+<strong id="storageEstimate"></strong><p>Estimated CSV recording size. Actual size varies with timestamps, signs and sensor values.</p></div></section>
 <div class="actions"><button id="saveConfig" class="primary" disabled>Save to logger</button><span id="configStatus" role="status"></span></div>
 </form></section>
 <dialog id="axes"><form id="axesForm"><h2>Axis scales</h2><p>Leave both limits blank for automatic scaling.</p><div id="axisFields"></div><p id="axisError" role="status"></p>
@@ -81,7 +81,7 @@ function parseLine(line){
  if(mould){mouldTemperature=Number(mould[1]);lastMould=performance.now();return}
  if(line.startsWith('MOULD_ERROR=')){mouldTemperature=NaN;return}
  const air = /^AIR_C=(-?\d+(?:\.\d+)?) RH_PCT=(\d+(?:\.\d+)?)$/.exec(line.trim());
- if(air){appendLiveRow([NaN,NaN,NaN,NaN,NaN,+air[1],+air[2],'air']);return}
+ if(air){appendLiveRow([NaN,NaN,NaN,NaN,performance.now()-lastMould<=3500?mouldTemperature:NaN,+air[1],+air[2],'air']);return}
  const m=record.exec(line.trim());if(m)sample(+m[1],+m[2],+m[3]);else if(/WHO_AM_I|readback failed/.test(line))el('note').textContent=line.trim()}
 const uartService='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const uartTx='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
@@ -98,7 +98,7 @@ function cancelTransfer(message){
 }
 function resetRecording(){
  clearInterval(stateTimer);clearTimeout(fileTimer);writer=null;pendingAction=false;transfer=null;
- selectRun.replaceChildren();el('recPanel').hidden=true;el('recState').textContent='Connect a logger to record to microSD.';
+ selectRun.replaceChildren();el('recPanel').hidden=true;el('recState').textContent='Connect a logger to record.';
  el('recStart').disabled=el('recStop').disabled=true;
  el('saveCsv').hidden=true;hasOptions=false;recording=false;resetConfig();syncOptions();el('compat').textContent='';
  if(downloadUrl){URL.revokeObjectURL(downloadUrl);downloadUrl=null}
@@ -117,7 +117,7 @@ function sendCommand(cmd){
 }
 async function openRunControls(sendBytes){
  writer=sendBytes;
- el('compat').textContent='Adjustable settings require the updated compact firmware.';
+ el('compat').textContent='Adjustable settings require the updated logger firmware.';
  el('recState').textContent='Checking logger…';
  el('recPanel').hidden=false;
  syncRunControls();
@@ -232,7 +232,7 @@ el('usb').onclick=async()=>{
  if(!navigator.serial){el('note').textContent='Open this page in desktop Edge or Chrome on localhost to use USB.';return}
  el('usb').disabled=true;idle();el('demo').disabled=true;let message=initialNote, serialWriter;
  try{port=await navigator.serial.requestPort();await port.open({baudRate:115200});reader=port.readable.getReader();
- mode='usb';started=performance.now();state('Waiting for readings');el('note').textContent='Waiting for X, Y and Z from the compact logger.';el('usb').disabled=false;controls();
+ mode='usb';started=performance.now();state('Waiting for readings');el('note').textContent='Waiting for X, Y and Z from the logger.';el('usb').disabled=false;controls();
  serialWriter=port.writable.getWriter();
  void openRunControls(bytes=>serialWriter.write(bytes));
  const decoder=new TextDecoder();let pending='';

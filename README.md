@@ -21,7 +21,7 @@ Record a mould’s motion, air temperature and humidity, then compare runs to se
 | Dimensions (L × W × H) | 87.4 × 73.2 × 27.75 mm¹ | 71 × 43.6 × 26 mm | 49.2 × 23.2 × 15.3 mm |
 | Display | OLED | OLED | Status LED |
 | Motion sensor | 3-axis | 3-axis | 3-axis |
-| Motion recording | 5 Hz nominal | Up to 500 Hz | Up to 500 Hz |
+| Motion recording | Up to 500 Hz | Up to 500 Hz | Up to 500 Hz |
 | Air temperature and humidity | Onboard | Onboard | Onboard |
 | External temperature | 2 probes | None | None |
 | Strain measurement | 1 external gauge | None | None |
@@ -38,7 +38,7 @@ You can explore two shaker runs before building a logger. On Windows, with Pytho
 
 1. [Download the project ZIP](https://github.com/Yoshwa1/smartmould/archive/refs/heads/main.zip) and extract it.
 2. Open the `viewer` folder and double-click `start-viewer.cmd`. The viewer opens in your browser. Keep the command window open while you use it.
-3. Under **Viewing**, select **Sample · Baseline shaker**, then **Sample · Stronger shaker** to see how the acceleration trace changes. To inspect a run from your device, choose **Open CSV files…**.
+3. The same viewer works with Original, Compact and Mini. Under **Viewing**, select **Sample · Baseline shaker**, then **Sample · Stronger shaker** to see how the acceleration trace changes. To inspect a run from your device, choose **Open CSV files…**.
 
 ## Build a device
 

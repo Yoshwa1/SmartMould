@@ -38,7 +38,7 @@ function syncConfigControls() {
     el('saveConfig').disabled = !confirmedConfig || configBusy || recording || configValues()===confirmedConfig;
     el('configStatus').textContent = !writer ? 'Connect a logger to save settings.' :
         recording ? 'Stop the recording to change settings.' :
-        configMessage || (!configSupported ? 'Persistent settings require the updated compact firmware.' :
+        configMessage || (!configSupported ? 'Persistent settings require the updated logger firmware.' :
         configValues()===confirmedConfig ? 'Settings match the logger.' : 'Changes have not been saved.');
     const seconds = timed ? el('cfgDuration').valueAsNumber : 60*el('planMinutes').valueAsNumber;
     const motion = Math.ceil(seconds*Number(el('cfgMotion').value));
