@@ -1,12 +1,18 @@
 # Smart Mould Logger
 
+Record a mould’s motion, air temperature and humidity, then compare runs to see when vibration peaks and how quickly the air cools.
+
 | Original | Compact | Mini |
 |:---:|:---:|:---:|
 | [![Original enclosure with an OLED window, record button and openings for probe terminals](docs/images/original.png)](original/) | [![Compact enclosure with an OLED window and integral record button](docs/images/compact.png)](compact/) | [![Mini enclosure with sensor vents and a single record and power button](docs/images/mini.png)](mini/) |
 
 *Enclosures shown at the same scale.*
 
-Smart Mould Logger records how a mould moves and how the surrounding air temperature and humidity change during a run. The Original also accepts external temperature probes and a strain gauge. Open the recorded CSV files in the [log viewer](viewer/) to plot readings over time and compare runs.
+## Highlights
+
+- **Original** accepts two temperature probes and a strain gauge for trials where you also need to measure the mould itself.
+- **Compact** captures vibration at up to 500 Hz and pairs an OLED display with a removable memory card.
+- **Mini** fits the same high-rate motion capture into a 49.2 mm-long case with a single button and built-in storage.
 
 ## Compare the devices
 
@@ -27,8 +33,22 @@ Smart Mould Logger records how a mould moves and how the surrounding air tempera
 
 ² These are firmware motion capture settings. The 250 and 500 Hz modes apply to acceleration. Temperature and humidity update more slowly.
 
+## Try a recording
+
+You can explore two shaker runs before building a logger. On Windows, with Python 3 installed and available as `python`, follow these steps.
+
+1. [Download the project ZIP](https://github.com/Yoshwa1/smartmould/archive/refs/heads/main.zip) and extract it.
+2. Open the `viewer` folder and double-click `start-viewer.cmd`. The viewer opens in your browser. Keep the command window open while you use it.
+3. Under **Viewing**, select **Sample · Baseline shaker**, then **Sample · Stronger shaker** to see how the acceleration trace changes. To inspect a run from your device, choose **Open CSV files…**.
+
 ## Build a device
 
-Each device folder contains its enclosure models, print files, PCB fabrication and assembly files, and firmware.
+Start with the assembly guide for your model. Its device folder includes the printable enclosure, PCB manufacturing files and firmware.
 
-[Original build files](original/) · [Compact build files](compact/) · [Mini build files](mini/)
+| Model | Assembly guide | Device files |
+| --- | --- | --- |
+| Original | [Fit the battery, inserts and wiring](original/enclosure/Assembly.md) | [Original files](original/) |
+| Compact | [Install the OLED, board and battery](compact/enclosure/Assembly.md) | [Compact files](compact/) |
+| Mini | [Fit the battery and wire the temperature adapter](mini/enclosure/Assembly.md) | [Mini files](mini/) |
+
+Project by [Josh Ryley](https://github.com/Yoshwa1).
