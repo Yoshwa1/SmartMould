@@ -21,6 +21,8 @@ The [connector and harness notes](enclosure/assembly-notes.md#connector-and-harn
 
 ## Assembly
 
+![Exploded Mini assembly showing the enclosure, electronics and battery](enclosure/images/exploded-assembly.png)
+
 1. With the pack and USB disconnected, make the harness and wire the adapter using the connection table. Pack positive goes to logger J2-3, negative to J2-1 and the thermistor to adapter TP3. Connect TP2 to J2-1, TP4 to J2-2 and TP1 to the USB VBUS tap at C1 pad 1. Insulate the joints and strain-relieve the VBUS wire.
 2. Verify continuity and polarity, then use a battery simulator and resistance box to check charge enable and suspension. Follow the [temperature verification procedure](enclosure/assembly-notes.md#temperature-control-and-verification), including open and shorted sensor tests, before connecting the live pack.
 3. Trial-fit a dummy pack. Seat the adapter component-side up on its rails, place the connector beside it, then fit the separator and logger PCB. Close the snaps and check wire clearance, button return and board retention at the USB port. See the [exploded view](enclosure/images/exploded.png).

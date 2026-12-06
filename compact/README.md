@@ -21,6 +21,8 @@ The [UK shopping list](parts/uk-shopping-list.md) gives supplier references and 
 
 ## Assembly
 
+![Exploded Compact assembly showing the enclosure, electronics and battery](enclosure/images/exploded-assembly.png)
+
 1. Inspect the two fitted inserts. Place the seven nuts in the roof recesses. Mount the OLED with the four short M2 screws and connect the Qwiic cable to J8.
 2. Attach the PCB from its bare underside with the three M2 × 12 mm screws. Keep the display cable clear of the button, antenna and battery wiring.
 3. Tape the battery flat in the tray with its leads leaving the left short edge toward USB. Seat the guard on its four ledges. Route the leads through the recessed channel and check J2 before connecting. Pin 1 is red (positive), pin 2 yellow (thermistor), and pin 3 black (ground).

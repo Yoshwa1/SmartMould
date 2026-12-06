@@ -22,6 +22,8 @@ See the [complete one-logger BOM](parts/bill-of-materials.csv) for part numbers 
 
 ## Assembly
 
+![Exploded Original assembly showing the enclosure, electronics and battery](enclosure/images/exploded-assembly.png)
+
 1. Check all ten inserts against the drawing. Configure the OLED for SPI by opening its J1 and J2 jumpers. Build the seven-wire J8 harness from the [schematic](pcb/schematics.pdf), leaving cavity 8 empty. Mount the OLED in the lid.
 2. Bond the battery to the tray with its protected end toward the cable anchor. Sleeve the leads, secure them at the anchor and route them outboard of the guard and rear PCB posts. Fit the guard with the four short countersunk screws.
 3. Verify J2 polarity before mating the plug. Pin 1 is black (ground), pin 2 yellow (thermistor), and pin 3 red (positive). Seat the PCB, fit the two rear pan-head screws and connect the OLED loom.
