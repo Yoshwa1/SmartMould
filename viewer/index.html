@@ -12,7 +12,7 @@ main{max-width:none;padding:12px clamp(12px,2vw,36px) 28px}header{margin-bottom:
 <section class="panel workspace" aria-label="Recording viewer">
 <div class="actions filebar"><label for="source">Viewing</label><select id="source"><option value="live">Live readings</option><option value="sample" data-csv="sample-cooling.csv">Sample · Baseline shaker</option><option value="stronger" data-csv="sample-stronger-shaker.csv">Sample · Stronger shaker</option></select>
 <button id="openFiles" class="primary">Open CSV files…</button><input id="files" type="file" accept=".csv,text/csv" multiple hidden>
-<button id="axesButton">Axis scales</button><a id="sampleDownload" href="sample-cooling.csv" download>Sample CSV</a><span id="fileStatus" role="status"></span></div>
+<button id="axesButton">Axis scales</button><span id="fileStatus" role="status"></span></div>
 <div class="plots">
 <figure><figcaption>Acceleration (g) · <span class="legend"><b style="--ink:#08765f">X</b><b style="--ink:#ac4b0b">Y</b><b style="--ink:#565bb9">Z</b></span></figcaption><canvas class="chart" id="motionChart" aria-label="Acceleration by elapsed time"></canvas></figure>
 <figure><figcaption><span class="legend"><b style="--ink:#08765f">Air °C · left</b><b id="mouldLegend" style="--ink:#565bb9" hidden>Mould °C · left</b><b style="--ink:#a04c13">RH % · right</b></span></figcaption><canvas class="chart" id="tempChart" aria-label="Temperature and relative humidity by elapsed time"></canvas></figure>
@@ -24,9 +24,7 @@ main{max-width:none;padding:12px clamp(12px,2vw,36px) 28px}header{margin-bottom:
 <div class="actions"><fieldset id="options" hidden disabled><div class="actions"><label>Accelerometer rate <select id="rate"><option>1</option><option selected>5</option><option>10</option><option>20</option></select> Hz</label>
 <label><input id="timed" type="checkbox"> Stop after</label><label><input aria-label="Recording length in seconds" id="seconds" type="number" required min="1" max="86400" step="1" value="60" disabled> seconds</label></div></fieldset><button class="primary" id="recStart" disabled>Start recording</button><button id="recStop" disabled>Stop</button></div><small id="compat"></small></section>
 <section id="recPanel" class="panel" hidden><h2>On the logger</h2><div class="actions"><select id="runs" aria-label="Saved recording"></select><button id="refreshRuns">Refresh</button><button id="getRun" disabled>View recording</button><a id="saveCsv" hidden>Export CSV</a></div><p id="progress" role="status"></p></section>
-<details><summary>Orientation and sensor readings</summary><section class="stage"><canvas id="tilt" aria-label="3D board showing accelerometer tilt"></canvas></section>
-<section class="values"><div><span>Roll</span><b id="roll">—</b></div><div><span>Pitch</span><b id="pitch">—</b></div><div><span>X · g</span><b id="x">—</b></div><div><span>Y · g</span><b id="y">—</b></div><div><span>Z · g</span><b id="z">—</b></div></section><section class="values"><div><span>Air temperature · °C</span><b id="airTemp">—</b></div><div><span>Relative humidity · %</span><b id="airRh">—</b></div><div><span>Air sensor</span><small id="airStatus"></small></div></section>
-<div hidden><span id="mouldTemp"></span><span id="mouldStatus"></span><span id="cavityStatus"></span></div></details></div>
+</div>
 <section id="comparePage" hidden aria-label="Shaker comparison"><div class="workspace panel">
 <div class="actions filebar"><label>Shaker A <select id="compareA"></select></label><label>Shaker B <select id="compareB"></select></label>
 <button id="compareOpen" class="primary">Open recordings…</button><input id="compareFiles" type="file" accept=".csv,text/csv" multiple hidden></div>
@@ -60,59 +58,30 @@ main{max-width:none;padding:12px clamp(12px,2vw,36px) 28px}header{margin-bottom:
 </main><script src="plot.js"></script><script src="charts.js"></script><script src="files.js"></script><script src="axes.js"></script>
 <script>
 'use strict';
-const el=id=>document.getElementById(id), canvas=el('tilt'), ctx=canvas.getContext('2d');
-let mode='idle', port=null, reader=null, closing=false, last=0, started=0, targetRoll=0,targetPitch=0,drawRoll=0,drawPitch=0;
+const el=id=>document.getElementById(id);
+let mode='idle', port=null, reader=null, closing=false, last=0, started=0;
 const initialNote='Choose USB or Bluetooth to connect to the logger.';
 function state(label,light=''){el('status').textContent=label;el('lamp').className='lamp '+light}
-let lastCavity = null;
-let lastMould = null;
-function showMould(temp, status) {
-    el('mouldTemp').textContent = temp === null ? '—' : temp.toFixed(1);
-    el('mouldStatus').textContent = status;
-    lastMould = temp === null ? null : performance.now();
-}
-let lastAir = null;
-function clearAir(status) {
-    lastAir = null;
-    el('airTemp').textContent = el('airRh').textContent = '—';
-    el('airStatus').textContent = status;
-}
-function showAir(temp, rh, label) {
-    el('airTemp').textContent = temp.toFixed(1);
-    el('airRh').textContent = rh.toFixed(1);
-    el('airStatus').textContent = label;
-    lastAir = performance.now();
-}
-function clearValues(){lastCavity=null;el('cavityStatus').textContent='Waiting for amplifier';showMould(null,'Waiting for probe');clearAir('Waiting for sensor');for(const k of ['roll','pitch','x','y','z'])el(k).textContent='—';targetRoll=targetPitch=0;last=0}
+let mouldTemperature = NaN, lastMould = 0;
 function controls(){el('ble').disabled=bluetoothPending||!!port||(el('usb').disabled&&!bluetoothDevice);el('ble').textContent=bluetoothDevice?'Disconnect Bluetooth':'Connect Bluetooth';el('usb').textContent=port?'Disconnect':'Connect USB';el('demo').textContent=mode==='demo'?'Stop demo':'Try demo';el('demo').disabled=!!port||el('usb').disabled}
-function idle(message=initialNote){resetLive();mode='idle';state('Disconnected');clearValues();el('note').textContent=message;controls()}
-function sample(x,y,z){appendLive(x,y,z,mode!=='demo'||lastAir===null?NaN:Number(el('airTemp').textContent),lastMould===null?NaN:Number(el('mouldTemp').textContent),mode==='demo'?Number(el('airRh').textContent):NaN);const length=Math.hypot(x,y,z);if(length<0.02||!Number.isFinite(length))return;
- targetRoll=Math.atan2(y,z);targetPitch=Math.atan2(-x,Math.hypot(y,z));last=performance.now();
- for(const [key,value] of Object.entries({x,y,z}))el(key).textContent=value.toFixed(3);
- el('roll').textContent=(targetRoll*180/Math.PI).toFixed(1)+'°';el('pitch').textContent=(targetPitch*180/Math.PI).toFixed(1)+'°';
- if((mode==='usb'||mode==='ble')){state(mode==='ble'?'Receiving Bluetooth data':'Receiving USB data','live');el('note').textContent=Math.abs(length-1)>0.15?'Acceleration differs from 1 g. Motion or vibration can distort the tilt estimate.':'Receiving accelerometer readings.'}}
+function idle(message=initialNote){resetLive();mode='idle';state('Disconnected');last=0;mouldTemperature=NaN;el('note').textContent=message;controls()}
+function sample(x,y,z,air=NaN,rh=NaN){
+ last=performance.now();
+ appendLive(x,y,z,air,last-lastMould<=3500?mouldTemperature:NaN,rh);
+ if(mode==='usb'||mode==='ble'){
+   state(mode==='ble'?'Receiving Bluetooth data':'Receiving USB data','live');
+   el('note').textContent='Receiving accelerometer readings.';
+ }
+}
 const number='([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))';
 const record=new RegExp('^X='+number+'\\s+Y='+number+'\\s+Z='+number+'(?:\\s|$)');
 function parseLine(line){
  if(mode==='usb' || mode==='ble')processRecording(line.trim());
- if(line.startsWith('CAVITY_AMP=')){
-    const states={present:'Amplifier detected · probe pending',no_response:'No response at 0x67',wrong_id:'Unexpected device at 0x67'};
-    el('cavityStatus').textContent=states[line.trim().slice(11)] || 'Unknown status';
-    lastCavity=performance.now();return
- }
-
  const mould = /^MOULD_C=(-?\d+(?:\.\d+)?)$/.exec(line.trim());
- if(mould){showMould(Number(mould[1]),'Live');return}
- if(line.startsWith('MOULD_ERROR=')){
-    const errors={no_response:'No response at 0x60',input_range:'Probe input out of range',settling:'Configuring Type T'};
-    showMould(null,errors[line.trim().slice(12)] || 'Sensor error');return
- }
+ if(mould){mouldTemperature=Number(mould[1]);lastMould=performance.now();return}
+ if(line.startsWith('MOULD_ERROR=')){mouldTemperature=NaN;return}
  const air = /^AIR_C=(-?\d+(?:\.\d+)?) RH_PCT=(\d+(?:\.\d+)?)$/.exec(line.trim());
- if(air){appendLiveRow([NaN,NaN,NaN,NaN,NaN,+air[1],+air[2],'air']);showAir(Number(air[1]),Number(air[2]),'Live');return}
- if(line.startsWith('AIR_ERROR=')){
-    const errors={no_ack:'No response at 0x44',short_read:'Incomplete reading',crc:'Checksum failed'};
-    clearAir(errors[line.trim().slice(10)] || 'Sensor error');return
- }
+ if(air){appendLiveRow([NaN,NaN,NaN,NaN,NaN,+air[1],+air[2],'air']);return}
  const m=record.exec(line.trim());if(m)sample(+m[1],+m[2],+m[3]);else if(/WHO_AM_I|readback failed/.test(line))el('note').textContent=line.trim()}
 const uartService='6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const uartTx='6e400003-b5a3-f393-e0a9-e50e24dcca9e';
@@ -257,7 +226,7 @@ el('ble').onclick=async()=>{
     bluetoothPending=false;controls();
  }catch(err){if(!device || bluetoothDevice===device)finish(err.name==='NotFoundError'?'No device selected.':'Bluetooth: '+err.message)}
 };
-el('demo').onclick=()=>{if(mode==='demo')return idle();sourcePicker.value='live';viewSource();mode='demo';clearValues();showAir(21.5,48.0,'Simulated');state('Demo motion','demo');el('note').textContent='Simulated rotation for previewing the display.';controls()};
+el('demo').onclick=()=>{if(mode==='demo')return idle();sourcePicker.value='live';viewSource();mode='demo';last=0;mouldTemperature=NaN;state('Demo motion','demo');el('note').textContent='Showing simulated motion and air readings.';controls()};
 el('usb').onclick=async()=>{
  if(port&&reader){closing=true;el('usb').disabled=true;await reader.cancel().catch(()=>{});return}
  if(!navigator.serial){el('note').textContent='Open this page in desktop Edge or Chrome on localhost to use USB.';return}
@@ -280,30 +249,12 @@ el('usb').onclick=async()=>{
  }
 };
 function frame(ms){
- if((mode==='usb'||mode==='ble') && lastCavity!==null && ms-lastCavity>3500){
-    lastCavity=null;el('cavityStatus').textContent='Updates paused';
+ if(mode==='demo' && ms-last>100){
+   const r=.65*Math.sin(ms/1350),p=.45*Math.sin(ms/1900);
+   sample(-Math.sin(p),Math.sin(r)*Math.cos(p),Math.cos(r)*Math.cos(p),21.5+Math.sin(ms/9000),48);
  }
-if((mode==='usb'||mode==='ble') && lastMould!==null && ms-lastMould>3500)showMould(null,'Readings paused');if((mode==='usb'||mode==='ble') && lastAir!==null && ms-lastAir>3500)clearAir('Readings paused');if(mode==='demo' && ms-last>100){showAir(21.5+Math.sin(ms/9000),48,'Simulated');const r=.65*Math.sin(ms/1350),p=.45*Math.sin(ms/1900);sample(-Math.sin(p),Math.sin(r)*Math.cos(p),Math.cos(r)*Math.cos(p))}
  if((mode==='usb'||mode==='ble')&&ms-(last||started)>2500)state(last?'Readings paused':'Waiting for firmware output');
- drawRoll+=Math.atan2(Math.sin(targetRoll-drawRoll),Math.cos(targetRoll-drawRoll))*.17;drawPitch+=(targetPitch-drawPitch)*.17;
- if(!canvas.clientWidth){requestAnimationFrame(frame);return}
- const w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;
- if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- const zoom=Math.min(w/8.8,h/5.1),cr=Math.cos(drawRoll),sr=Math.sin(drawRoll),cp=Math.cos(drawPitch),sp=Math.sin(drawPitch);
- function project([x,y,z],fixed=false){if(!fixed){const yy=y*cr-z*sr,zz=y*sr+z*cr;y=yy;z=x*(-sp)+zz*cp;x=x*cp+zz*sp}
- const u=.81*x+.586*y,v=-.586*x+.81*y;return [w/2+zoom*u,h*.52-zoom*(v*.54+z*.842),-v*.842+z*.54]}
- function stroke(points,color){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.stroke()}
- for(let i=-8;i<=8;i++){stroke([[i,-8,-1.4],[i,8,-1.4]].map(p=>project(p,true)),'#24403e');stroke([[-8,i,-1.4],[8,i,-1.4]].map(p=>project(p,true)),'#24403e')}
- const faces=[];
- function block(x,y,z,a,b,c,top,side){const pts=[[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z],[x,y,z+c],[x+a,y,z+c],[x+a,y+b,z+c],[x,y+b,z+c]].map(p=>project(p));
- for(const [ids,col] of [[[0,3,2,1],side],[[0,1,5,4],side],[[1,2,6,5],side],[[2,3,7,6],side],[[3,0,4,7],side],[[4,5,6,7],top]]){
- const q=ids.map(i=>pts[i]);if((q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0])>=0)continue;
- faces.push({q,col,depth:q.reduce((s,p)=>s+p[2],0)/4})}}
- block(-2,-.78,-.07,4,1.56,.14,'#249d8a','#13655e');block(-2.12,-.40,.07,.68,.8,.23,'#d5deda','#768e8e');
- block(-.52,-.42,.08,1.25,.84,.15,'#c6d4cc','#778c84');block(.90,-.25,.08,.46,.5,.13,'#202b2a','#131d1c');
- for(let i=0;i<15;i++)for(const y of [-.69,.59])block(-1.82+i*.25,y,.076,.12,.10,.025,'#ecc785','#9b8052');
- faces.sort((a,b)=>a.depth-b.depth);for(const f of faces){ctx.beginPath();f.q.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=f.col;ctx.fill()}
- requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+}
 idle();requestAnimationFrame(frame);
 </script><script src="comparison.js"></script><script src="compare-drag.js"></script><script src="settings.js"></script></html>

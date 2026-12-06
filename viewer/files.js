@@ -49,7 +49,6 @@ async function viewSource() {
     const version = ++selectionVersion;
     const source = sourcePicker.value;
     if (source === 'live') {
-        document.getElementById('sampleDownload').hidden=true;
         displayedSource = source;
         fileStatus.textContent = '';
         displayRows(null);
@@ -60,9 +59,6 @@ async function viewSource() {
     try {
         const rows=await recordingRows(source);
         if (version !== selectionVersion) return;
-        const link=document.getElementById('sampleDownload');
-        link.hidden=!option.dataset.csv;
-        if (option.dataset.csv) link.href=option.dataset.csv;
         displayRows(rows);
         displayedSource = source;
         fileStatus.textContent = '';
