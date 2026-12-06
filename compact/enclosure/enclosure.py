@@ -2,7 +2,6 @@
 All dimensions in mm. The two printable solids are mirrored to physical CAD Y.
 """
 from pathlib import Path
-import json
 import numpy as np
 import trimesh
 from manifold3d import Manifold as M, CrossSection
@@ -103,8 +102,6 @@ if __name__=='__main__':
     cell=box(10.95,2.0,3,42,35,4.4)
     for a,b in ((cell,base),(cell,shield),(shield,lid),(shield,base)):
         assert (a^b).volume()<1e-5
-    rings=[ring.round(3).tolist() for ring in lid.slice(11.9).to_polygons()]
-    (OUT.parent/"seam-outline.json").write_text(json.dumps(rings,separators=(",",":")))
     assert (base^lid).volume()<1e-5
     for name,part in [('Compact-B2-battery-tray',base),('Compact-B3-electronics-half',lid),('Compact-B-battery-guard',shield)]:
         assert len(part.decompose())==1

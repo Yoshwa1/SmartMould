@@ -17,16 +17,6 @@ Checked 5 December 2026 for two complete units. The quantities below are totals 
 
 **Made to order:** two assembled Rev B PCBs and two each of the electronics half, tray and guard. Specify **two M3 × 5.8 × 0.56 inserts installed per electronics half**, four total. The switch actuator and record button are integral to the PCB/housing assembly. J2 is on the assembly BOM as Molex 22057035, JLC part C185225. For a shortage, CPC's [CN25789 UK header](https://cpc.farnell.com/molex/22-05-7035/connector-header-3pos-1row-2-5mm/dp/CN25789) listed four. Only order two loose headers if the assembler leaves J2 unpopulated and you plan to solder them.
 
-**Delivery:** CPC quotes usually 48 hours for standard mainland delivery or next working day for express. Mouser quotes 2–3 days in most cases, and Westfield offers a mainland next-day courier. These estimates apply to stock items. The dated basket and manufacturing schedules determine actual arrival. [CPC](https://cpc.farnell.com/help/delivery-information) · [Mouser](https://www.mouser.co.uk/en/applications/new-customers/) · [Westfield](https://www.westfieldfasteners.co.uk/Delivery.html)
+Use the B3 electronics half and its insert drawing, B2 tray and Rev B guard. Include USB connector J1 (USB4105-GF-A) when matching assembly parts.
 
 [Rev B PCB assembly files](../pcb/manufacturing) · [Three print files and insert drawing](print) · [Assembly and battery routing](Assembly.md)
-
-## JLC manufacturing quote for two complete sets
-
-On 5 December 2026, the basket priced five bare Rev B PCBs at £10.07 and Standard top-side assembly of two at £123.71. Select J1 (USB4105-GF-A) explicitly if JLC leaves the USB connector unticked. The quote included J1 and the Molex J2 battery socket.
-
-Two sets of black MJF PA11-HP nylon parts came to £19.09 across three lines. The pair of battery trays cost £8.58, the electronics halves with two fitted M3 inserts each cost £8.42, and the battery guards cost £2.09. Attach the M3 PDF to the electronics half and enter an insert quantity of two per part.
-
-The dated manufacturing subtotal was **£152.87** before shipping, coupons and any checkout taxes. Shipping and delivery estimates vary by destination and order date.
-
-The four-sided B2 shell replaces the two earlier shell halves. On 5 December 2026 the basket showed £11.52 for two B2 electronics halves with four installed M3 inserts, £10.15 for two B2 trays and £2.09 for the two original Rev B guards. The reinforced B3 electronics half now supersedes the B2 electronics half. Use the B3 electronics half and its M3 drawing, B2 tray and original Rev B guard. JLC quoted £11.59 for two black PA11 B3 halves including two fitted inserts per half.
