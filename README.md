@@ -14,6 +14,16 @@ Record a mould’s motion, air temperature and humidity, then compare runs to se
 - **Compact** captures vibration at up to 500 Hz and pairs an OLED display with a removable memory card.
 - **Mini** fits the same high-rate motion capture into a 49.2 mm-long case with a single button and built-in storage.
 
+## Development status
+
+☑ Complete · ☐ Pending. Each current design has build files ready for its first prototype. Testing tracks checks on physical hardware.
+
+| Device | Design | Prototyping | Testing | Production |
+| --- | --- | --- | --- | --- |
+| [Original](original/README.md) | ☑ Build files ready | ☐ First build | ☐ Hardware tests | ☐ Release |
+| [Compact](compact/README.md) | ☑ Build files ready | ☐ First build | ☐ Hardware tests | ☐ Release |
+| [Mini](mini/README.md) | ☑ Build files ready | ☐ First build | ☐ Hardware tests | ☐ Release |
+
 ## Compare the devices
 
 | Feature | [Original](original/README.md) | [Compact](compact/README.md) | [Mini](mini/README.md) |
