@@ -16,7 +16,7 @@ Record a mould’s motion, air temperature and humidity, then compare runs to se
 
 ## Compare the devices
 
-| Feature | Original | Compact | Mini |
+| Feature | [Original](original/README.md) | [Compact](compact/README.md) | [Mini](mini/README.md) |
 | --- | --- | --- | --- |
 | Dimensions (L × W × H) | 87.4 × 73.2 × 27.75 mm¹ | 71 × 43.6 × 26 mm | 49.2 × 23.2 × 15.3 mm |
 | Display | OLED | OLED | Status LED |
@@ -70,12 +70,8 @@ Use a FAT32 microSD card with free space in Original or Compact. Mini records to
 
 ## Build a device
 
-Start with the assembly guide for your model. Its device folder includes the printable enclosure, PCB manufacturing files and firmware.
+Choose a guide for a one-device order list, assembly sequence and firmware upload command.
 
-| Model | Assembly guide | Device files |
-| --- | --- | --- |
-| Original | [Fit the battery, inserts and wiring](original/enclosure/Assembly.md) | [Original files](original/) |
-| Compact | [Install the OLED, board and battery](compact/enclosure/Assembly.md) | [Compact files](compact/) |
-| Mini | [Fit the battery and wire the temperature adapter](mini/enclosure/Assembly.md) | [Mini files](mini/) |
+[Original build guide](original/README.md) · [Compact build guide](compact/README.md) · [Mini build guide](mini/README.md)
 
 Project by [Josh Ryley](https://github.com/Yoshwa1).

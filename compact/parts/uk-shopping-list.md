@@ -19,4 +19,4 @@ Checked 5 December 2026 for two complete units. The quantities below are totals 
 
 Use the B3 electronics half and its insert drawing, B2 tray and Rev B guard. Include USB connector J1 (USB4105-GF-A) when matching assembly parts.
 
-[Rev B PCB assembly files](../pcb/manufacturing) · [Three print files and insert drawing](print) · [Assembly and battery routing](Assembly.md)
+[Rev B PCB assembly files](../pcb/manufacturing) · [Three print files and insert drawing](../enclosure/print) · [Assembly and battery routing](../enclosure/assembly-notes.md)

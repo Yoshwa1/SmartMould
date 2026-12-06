@@ -1,34 +1,34 @@
-"Designator","Comment","Footprint"
-"L1","1.5uH / Isat â‰¥4A","L_Bourns_SRN6045TA"
-"R6,R9","100k","R_0603_1608Metric"
-"C4,C10,C12,C16,C26,C28,C29","100n","C_0603_1608Metric"
-"C15","100n / IO_VDD","C_0603_1608Metric"
-"C14","100n / VDD","C_0603_1608Metric"
-"R7,R8,R12,R13,R14,R15,R29,R30,R31,R32,R33,R34,R36","10k","R_0603_1608Metric"
-"C11,C27","10u","C_1206_3216Metric"
-"C5,C6","10u / 10V","C_1206_3216Metric"
-"R35","1k","R_0603_1608Metric"
-"C13","1u","C_0603_1608Metric"
-"C1","1u / 10V","C_0603_1608Metric"
-"R10,R11","22R","R_0603_1608Metric"
-"C7,C8,C9","22u / 10V","C_1206_3216Metric"
-"R4","3.24k","R_0603_1608Metric"
-"R16,R17","4.7k","R_0603_1608Metric"
-"C2,C3","4.7u / 10V","C_0603_1608Metric"
-"C31","4.7u 10V X7R","C_0603_1608Metric"
-"C30","470n","C_0603_1608Metric"
-"R1,R2","5.1k 1%","R_0603_1608Metric"
-"R5","68k","R_0603_1608Metric"
-"R3","8.87k / 100 mA","R_0603_1608Metric"
-"U1","BQ24074RGT","VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm"
-"U4","ESP32-S3-WROOM-1-N8","ESP32-S3-WROOM-1_Edge"
-"D2","Green","LED_0603_1608Metric"
-"U5","KX134-1211","Kionix_LGA-12_2x2mm_P0.5mm_LayoutBorder2x4y"
-"U8","LTC2954ITS8-1","TSOT-23-8_LTC2954"
-"U3","MAX17048G","TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm"
-"SW2","REC / POWER","SW_SPST_PTS810"
-"U6","SHT45-AD1F-R2","Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
-"U2","TPS63021DSJ","TI_DSJ_R-PVSON-N14"
-"J1","USB4105","USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
-"D1","USBLC6-2SC6","SOT-23-6"
-"U7","XTSD04GLGEAG","LGA8_XTX_8x6"
+Comment,Designator,Footprint,LCSC Part #,Manufacturer,MPN,Quantity per PCB,Catalogue URL
+1.5uH / Isat ≥4A,L1,L_Bourns_SRN6045TA,,,,1,
+100k,"R6, R9",R_0603_1608Metric,,,,2,
+100n,"C4, C10, C12, C16, C26, C28, C29",C_0603_1608Metric,,,,7,
+100n / IO_VDD,C15,C_0603_1608Metric,,,,1,
+100n / VDD,C14,C_0603_1608Metric,,,,1,
+10k,"R7, R8, R12, R13, R14, R15, R29, R30, R31, R32, R33, R34, R36",R_0603_1608Metric,,,,13,
+10u,"C11, C27",C_1206_3216Metric,,,,2,
+10u / 10V,"C5, C6",C_1206_3216Metric,,,,2,
+1k,R35,R_0603_1608Metric,,,,1,
+1u,C13,C_0603_1608Metric,,,,1,
+1u / 10V,C1,C_0603_1608Metric,,,,1,
+22R,"R10, R11",R_0603_1608Metric,,,,2,
+22u / 10V,"C7, C8, C9",C_1206_3216Metric,,,,3,
+3.24k,R4,R_0603_1608Metric,,,,1,
+4.7k,"R16, R17",R_0603_1608Metric,,,,2,
+4.7u / 10V,"C2, C3",C_0603_1608Metric,,,,2,
+4.7u 10V X7R,C31,C_0603_1608Metric,,,,1,
+470n,C30,C_0603_1608Metric,,,,1,
+5.1k 1%,"R1, R2",R_0603_1608Metric,,,,2,
+68k,R5,R_0603_1608Metric,,,,1,
+8.87k / 100 mA,R3,R_0603_1608Metric,,,,1,
+BQ24074RGT,U1,VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,,,,1,
+ESP32-S3-WROOM-1-N8,U4,ESP32-S3-WROOM-1_Edge,,,,1,
+Green,D2,LED_0603_1608Metric,,,,1,
+KX134-1211,U5,Kionix_LGA-12_2x2mm_P0.5mm_LayoutBorder2x4y,,,,1,
+LTC2954ITS8-1,U8,TSOT-23-8_LTC2954,,,,1,
+MAX17048G,U3,TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm,,,,1,
+REC / POWER,SW2,SW_SPST_PTS810,,,,1,
+SHT45-AD1F-R2,U6,Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad,,,,1,
+TPS63021DSJ,U2,TI_DSJ_R-PVSON-N14,,,,1,
+USB4105,J1,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,,,,1,
+USBLC6-2SC6,D1,SOT-23-6,,,,1,
+XTSD04GLGEAG,U7,LGA8_XTX_8x6,,,,1,

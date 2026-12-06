@@ -42,7 +42,7 @@ PCB assembly,2,"R21, R22",100R,0603WAF1000T5E,Resistor_SMD:R_0603_1608Metric,,C2
 PCB assembly,1,U9,ADS1232IPW,ADS1232IPWR,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,,C27919,https://jlcpcb.com/partdetail/TexasInstruments-ADS1232IPWR/C27919
 PCB assembly,1,J7,DM3AT,DM3AT-SF-PEJM5,Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5,,C114218,https://jlcpcb.com/partdetail/HRS_Hirose-DM3AT_SFPEJM5/C114218
 PCB assembly,1,J8,SSD1306 OLED harness,B8B-PH-K-S(LF)(SN),Connector_JST:JST_PH_B8B-PH-K_1x08_P2.00mm_Vertical,"Top entry, OLED harness.",C157974,https://jlcpcb.com/partdetail/JST-B8B_PH_K_S_LF_SN/C157974
-Fabrication,1,PCB,Rev D bare board,MouldLogger-RevD.kicad_pcb,,"Four-layer, 1.6 mm; confirm via-in-pad process with fabricator.",,
+Fabrication,1,PCB,Rev D bare board,SmartMould-Original.kicad_pcb,,"Four-layer, 1.6 mm; confirm via-in-pad process with fabricator.",,
 Display,1,OLED,0.96 inch 128 x 64 SSD1306 OLED,"Adafruit 326, STEMMA QT revision",,Open display jumpers J1 and J2 for SPI; mount to lid.,,
 Power,1,Battery,3.7 V 560 mAh protected pouch with 10k NTC,Akyga AKY0833 (LP503040),,Includes Molex 51021-0300 plug and 80 mm leads. No adapter required. Charge at room temperature.,,https://elektronik.ropla.eu/pdf/stock/aky/aky0833.pdf
 Wiring,1,J8 mate,8-way PH housing,JST PHR-8,,Seven populated cavities. Leave cavity 8 empty.,,
@@ -51,7 +51,7 @@ Wiring,1,OLED loom,Set of seven flexible insulated leads,Cut to fitted length,,S
 Storage,1,J7 media,microSD logging card,Select compatible capacity and format,,Choose media rated for the cooler temperature.,,
 Sensors,2,J3,Type T thermocouple probe with free leads,"Select probe length, tip and sheath",,Use thermocouple-grade leads to the terminals and check conductor size.,,
 Sensors,1,J5,350 ohm three-wire quarter-bridge strain gauge,Select gauge length and backing for substrate,,Include compatible gauge adhesive and lead protection.,,
-Printed,1,Base,Rev D-I5 base,Base-M3-inserts.stl,,Use the JLC3DP-upload-Rev-D-I5 set. Attach Base-M3-inserts-drawing.pdf to the base.,,
+Printed,1,Base,Rev D-I5 base,Base-M3-inserts.stl,,Use the matching enclosure/print set. Attach Base-M3-inserts-drawing.pdf to the base.,,
 Printed,1,Lid,Rev D-I5 lid,Lid-M3-inserts.stl,,Print from the matching Rev D-I5 set.,,
 Printed,1,Battery-guard,Rev D-I5 battery guard,Battery-guard-PA11.stl,,Print from the matching Rev D-I5 set.,,
 Printed,1,Record-button,Rev D record button,Record-button.stl,,Included in the Rev D-I5 set.,,

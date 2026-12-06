@@ -2,12 +2,12 @@
 
 ## Current BAK 165 mAh assembly
 
-The LP-402025-IS-3 connects through a three-way PicoBlade inline harness. Battery power goes directly to J2 pads 1 and 3. The factory NTC connects to the [USB-powered adapter](battery-adapter/SmartMould-Battery-Adapter.kicad_pro). Its hardware window output connects to J2 pad 2 and the BQ24074 TS input. The adapter occupies a 17 × 13 mm compartment alongside the plug. Use the [BAK wiring, enclosure and test procedure](../enclosure/Assembly.md) for this build.
+The LP-402025-IS-3 connects through a three-way PicoBlade inline harness. Battery power goes directly to J2 pads 1 and 3. The factory NTC connects to the [USB-powered adapter](battery-adapter/SmartMould-Battery-Adapter.kicad_pro). Its hardware window output connects to J2 pad 2 and the BQ24074 TS input. The adapter occupies a 17 × 13 mm compartment alongside the plug. Use the [BAK wiring, enclosure and test procedure](../enclosure/assembly-notes.md) for this build.
 
 ## Board
 
 41 × 20.1 × 1.6 mm, four layers, both sides assembled. U7 is the XTSD04GLGEAG on a 3.3 V one-bit SDMMC bus. Pin 1 DAT2, 2 DAT3, 3 CLK, 4 GND, 5 CMD, 6 DAT0, 7 DAT1 and 8 VDD. The 8 × 6 mm LGA replaces the removable socket. D2 is the front status LED, driven by GPIO21 through 1 kΩ. USB and Bluetooth carry saved runs.
-The regulator, USB traces and pack charge/temperature limits require first-article verification. See the [assembly instructions](../enclosure/Assembly.md) for dimensions, charge setting and pack requirements. U7's land pattern uses dimensions from Adafruit's SPI Flash SD Card design under CC BY-SA 3.0. License in Logger.pretty.
+The regulator, USB traces and pack charge/temperature limits require first-article verification. See the [assembly instructions](../enclosure/assembly-notes.md) for dimensions, charge setting and pack requirements. U7's land pattern uses dimensions from Adafruit's SPI Flash SD Card design under CC BY-SA 3.0. License in Logger.pretty.
 
 ## One-button power control
 

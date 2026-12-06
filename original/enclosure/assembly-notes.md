@@ -23,8 +23,8 @@ The underside of the guard sits 9.2 mm above the base exterior. Above the 2 mm f
 
 Route the leads over the tie anchor and outboard of the right guard and rear PCB posts. Rise behind the board edge and turn forward into J2. Allow a relaxed bend at both ends and secure the sleeved bundle at the anchor. Mate the plug before seating the PCB. The nominal paths from pack exit to plug wire entry are 74.1–74.8 mm against 80 mm factory leads. Dress the remaining length along the outer wall. J2-1 is black/ground, J2-2 yellow/NTC and J2-3 red/battery positive. Check pack polarity at the plug before first connection.
 
-![Akyga lead routing and J2 detail](Akyga-cable-route.png)
+![Akyga lead routing and J2 detail](images/battery-cable-route.png)
 
-[Rotatable cutaway model](Akyga-cable-route.glb) · [Akyga pack drawing, page 5](https://elektronik.ropla.eu/pdf/stock/aky/aky0833.pdf#page=5)
+[Rotatable cutaway model](images/battery-cable-route.glb) · [Akyga pack drawing, page 5](https://elektronik.ropla.eu/pdf/stock/aky/aky0833.pdf#page=5)
 
 The base measures 87.4 × 73.2 × 24.4 mm. The lid reaches 26.8 mm above the underside and the closed WAGO levers reach a nominal 27.75 mm. The PCB and lid both sit 1.4 mm lower than Rev D-I4. Fit the matched base and guard. All ten inserts retain the same installation profile and locations. With nominal screws, the guard screw tips are 0.8 mm inside the exterior, the rear PCB screw tips 1.0 mm and the lid screw tips 1.8 mm. Confirm actual screw lengths, seating, wire slack and pack retention on the first print before cold or vibration testing.
