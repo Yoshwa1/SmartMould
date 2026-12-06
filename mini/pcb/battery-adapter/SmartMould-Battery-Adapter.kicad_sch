@@ -1,0 +1,2619 @@
+(kicad_sch
+	(version 20250114)
+	(generator "pcbkit")
+	(generator_version "9.0")
+	(uuid "df6b3706-2f27-437b-803b-5dd26f004e07")
+	(paper "A4")
+	(title_block (title "BAK 165 mAh pack temperature interlock") (rev "A") (company ""))
+	(lib_symbols
+		(symbol "Therm:TLV7042"
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 7.62 0)
+				(effects
+					(font (size 1 1))
+				)
+			)
+			(property "Value" "TLV7042"
+				(at 0 -7.62 0)
+				(effects
+					(font (size 1 1))
+				)
+			)
+			(symbol "TLV7042_1_1"
+				(rectangle
+					(start -6.35 5.8)
+					(end 6.35 -5.8)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(pin open_collector line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "OUTA"
+						(effects
+							(font (size 1 1))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1 1))
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "INA-"
+						(effects
+							(font (size 1 1))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1 1))
+						)
+					)
+				)
+				(pin input line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "INA+"
+						(effects
+							(font (size 1 1))
+						)
+					)
+					(number "3"
+						(effects
+							(font (size 1 1))
+						)
+					)
+				)
+				(pin power_in line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "VEE"
+						(effects
+							(font (size 1 1))
+						)
+					)
+					(number "4"
+						(effects
+							(font (size 1 1))
+						)
+					)
+				)
+				(pin input line
+					(at 8.89 -3.81 180)
+					(length 2.54)
+					(name "INB+"
+						(effects
+							(font (size 1 1))
+						)
+					)
+					(number "5"
+						(effects
+							(font (size 1 1))
+						)
+					)
+				)
+				(pin input line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "INB-"
+						(effects
+							(font (size 1 1))
+						)
+					)
+					(number "6"
+						(effects
+							(font (size 1 1))
+						)
+					)
+				)
+				(pin open_collector line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "OUTB"
+						(effects
+							(font (size 1 1))
+						)
+					)
+					(number "7"
+						(effects
+							(font (size 1 1))
+						)
+					)
+				)
+				(pin power_in line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font (size 1 1))
+						)
+					)
+					(number "8"
+						(effects
+							(font (size 1 1))
+						)
+					)
+				)
+			)
+		)
+		(symbol "Device:C"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0.254))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(embedded_fonts no)
+			(symbol "C_0_1"
+				(polyline
+					(pts (xy -2.032 0.762) (xy 2.032 0.762))
+					(stroke (width 0.508) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy -2.032 -0.762) (xy 2.032 -0.762))
+					(stroke (width 0.508) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+		)
+		(symbol "power:VBUS"
+			(power global)
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "VBUS"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"VBUS\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(embedded_fonts no)
+			(symbol "VBUS_0_1"
+				(polyline
+					(pts (xy -0.762 1.27) (xy 0 2.54))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0 2.54) (xy 0.762 1.27))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0 0) (xy 0 2.54))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "VBUS_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(embedded_fonts no)
+			(symbol "GND_0_1"
+				(polyline
+					(pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+		)
+		(symbol "Device:R"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(embedded_fonts no)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+		)
+		(symbol "Transistor_FET:2N7002"
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Value" "2N7002"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27) (italic yes))
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+					(justify left)
+				)
+			)
+			(property "Description" "0.115A Id, 60V Vds, N-Channel MOSFET, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "N-Channel Switching MOSFET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(embedded_fonts no)
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(symbol "2N7002_0_1"
+				(polyline
+					(pts (xy 0.254 1.905) (xy 0.254 -1.905))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0.254 0) (xy -2.54 0))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0.762 2.286) (xy 0.762 1.27))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0.762 0.508) (xy 0.762 -0.508))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0.762 -1.27) (xy 0.762 -2.286))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0))
+					(stroke (width 0) (type default))
+					(fill (type outline))
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 2.54 2.54) (xy 2.54 1.778))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke (width 0) (type default))
+					(fill (type outline))
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke (width 0) (type default))
+					(fill (type outline))
+				)
+				(polyline
+					(pts (xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 2.921 0.381) (xy 3.683 0.381))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "2N7002_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "3"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0.762) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(embedded_fonts no)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font (size 1.27 1.27))
+				)
+			)
+			(embedded_fonts no)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27))
+					(stroke (width 0) (type default))
+					(fill (type none))
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 12.7 12.7)
+		(end 111.76 86.36)
+		(stroke (width 0) (type dash))
+		(fill (type none))
+		(uuid "02d3e8ab-89d0-496b-a169-0db07d67e313")
+	)
+	(text "Pack temperature window"
+		(exclude_from_sim no)
+		(at 16.51 19.05 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "24e21ee4-4bc6-48f4-a55d-579c097be8c3")
+	)
+	(text "BAK thermistor between SENSOR and GND. Excitation and thresholds track USB voltage."
+		(exclude_from_sim no)
+		(at 16.51 22.86 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "ae891277-c010-45d8-9716-ba318b0b43fb")
+	)
+	(wire
+		(pts (xy 31.75 34.29) (xy 29.21 34.29))
+		(stroke (width 0) (type default))
+		(uuid "a31c48f7-5ae2-434e-ae10-d2b6bc79ac47")
+	)
+	(global_label "VALID"
+		(shape passive)
+		(at 29.21 34.29 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "7bfbcdc9-84ee-41cb-bdfd-ff4ca1d7b334")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 31.75 36.83) (xy 29.21 36.83))
+		(stroke (width 0) (type default))
+		(uuid "b21b228e-0f26-40e9-bc06-95a407bc0cec")
+	)
+	(global_label "HOT_REF"
+		(shape passive)
+		(at 29.21 36.83 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "8d14153f-15cb-4592-8b00-bd52f931ea9c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 31.75 39.37) (xy 29.21 39.37))
+		(stroke (width 0) (type default))
+		(uuid "2bd5e91f-0fb1-49e3-aff5-dda06813a97e")
+	)
+	(global_label "SENSOR"
+		(shape passive)
+		(at 29.21 39.37 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "edda5207-48dd-4aaa-aee2-a73dbc0b2a0a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 31.75 41.91) (xy 29.21 41.91))
+		(stroke (width 0) (type default))
+		(uuid "16472582-4dfa-4f46-953d-827349884c9b")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 29.21 41.91 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "acc17fd4-8ce5-49ff-b16b-a2bc7a3ffc6e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 49.53 34.29) (xy 52.07 34.29))
+		(stroke (width 0) (type default))
+		(uuid "69051896-9f76-47f7-8352-f5110bcc075e")
+	)
+	(global_label "VBUS"
+		(shape passive)
+		(at 52.07 34.29 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "173eee81-cec1-48c7-b287-3f5083e0723f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 49.53 36.83) (xy 52.07 36.83))
+		(stroke (width 0) (type default))
+		(uuid "94b314f0-373e-4a36-b364-a8f866a0c9c8")
+	)
+	(global_label "VALID"
+		(shape passive)
+		(at 52.07 36.83 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "59294cd2-9389-4e88-ab5c-d62fa3873fbf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 49.53 39.37) (xy 52.07 39.37))
+		(stroke (width 0) (type default))
+		(uuid "fc612f2b-faff-47b8-9d51-6b6106bd34cc")
+	)
+	(global_label "SENSOR"
+		(shape passive)
+		(at 52.07 39.37 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "59de963a-b05a-43fa-a20c-8857f1c76351")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 49.53 41.91) (xy 52.07 41.91))
+		(stroke (width 0) (type default))
+		(uuid "61720aa9-0561-468f-b85b-fb6438eb7ed5")
+	)
+	(global_label "COLD_REF"
+		(shape passive)
+		(at 52.07 41.91 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "ebbd2a27-e949-442a-8498-0ed4b70295ac")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Therm:TLV7042")
+		(at 40.64 38.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f0e8f3cc-2985-4306-b112-2286b8fab8cf")
+		(property "Reference" "U1"
+			(at 34.29 28.49 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "TLV7042DGKR"
+			(at 34.29 31.03 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm"
+			(at 40.64 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f9dac12a-9b14-4dc4-81a7-d8f47ef9ecbf"))
+		(pin "2" (uuid "023c8441-ce5b-4663-9d13-c72d45fb6c73"))
+		(pin "3" (uuid "b7230cee-6a2d-4b9c-821f-3ef4ebf7a76f"))
+		(pin "4" (uuid "4dc20d1d-21fc-45d3-886a-68baed889a4b"))
+		(pin "5" (uuid "e484724d-8ed7-4a1b-9972-0a923de7d258"))
+		(pin "6" (uuid "05f9d19b-5fd7-4ab4-936b-386c8958d349"))
+		(pin "7" (uuid "2c4498ba-466e-412d-9cbb-7f9000b70868"))
+		(pin "8" (uuid "9cefbf6d-1f64-448f-bba5-e3628d72cbfd"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "U1") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 71.12 36.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4400ce9d-8440-496f-b902-b11ae0823fa6")
+		(property "Reference" "C1"
+			(at 75.522 35.56 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "100nF"
+			(at 77.172 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 71.12 36.83 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 36.83 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "55dd7d32-3257-4c71-898f-5c1896dfdbdf"))
+		(pin "2" (uuid "18c23009-e039-4274-bd6a-1fb06c9d481f"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "C1") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 71.12 33.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d47e2ca2-9d6d-4544-9796-d957f3823b6d")
+		(property "Reference" "#PWR001"
+			(at 71.12 33.02 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 71.12 29.464 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 33.02 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 33.02 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7fb21a95-d2cf-4b57-9d21-18e9aa7b9830"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR001") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 71.12 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "44375b85-a4f9-402f-a9ea-ba7fe820ee01")
+		(property "Reference" "#PWR002"
+			(at 71.12 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 71.12 44.45 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "16f7e92a-567a-47fb-91e5-6bced61fa5a7"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR002") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 30.48 59.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b40f83a6-3c09-4958-b30b-a0c94b851d4e")
+		(property "Reference" "R1"
+			(at 33.866 58.42 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10.0k 0.1%"
+			(at 38.266 60.96 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 30.48 59.69 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 59.69 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "0c044566-5c3f-4bf7-b418-af0a4a1393f4"))
+		(pin "2" (uuid "7c0cfbf6-6d11-4909-b2f8-ea98b6edffa5"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "R1") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 30.48 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f036cf79-80f4-4e6f-a8b1-4bc1e1cdf0cb")
+		(property "Reference" "#PWR003"
+			(at 30.48 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 30.48 52.324 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 30.48 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1db8d056-ebf6-4aa7-b8d7-9d4e84070bda"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR003") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 27.94 63.5) (xy 30.48 63.5))
+		(stroke (width 0) (type default))
+		(uuid "00094dc2-0984-4fe8-905b-3a000e91adac")
+	)
+	(global_label "SENSOR"
+		(shape passive)
+		(at 27.94 63.5 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "f3f2feb9-a178-483a-8cbd-19f3fc6bffa8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 63.5 59.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "094afb85-d189-48aa-9c58-3c871b8e2609")
+		(property "Reference" "R2"
+			(at 66.886 58.42 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "33.2k 0.1%"
+			(at 71.286 60.96 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 63.5 59.69 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 59.69 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7576c28f-d017-47d6-8e9d-0b8c666d66f1"))
+		(pin "2" (uuid "8a038fcf-58c3-4215-af5a-62d42d39975d"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "R2") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 63.5 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6664bd24-c90c-47c1-963e-4ab184d4a436")
+		(property "Reference" "#PWR004"
+			(at 63.5 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 63.5 52.324 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 63.5 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "493ae523-644a-41e8-8c4f-5ea4f5189220"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR004") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 81.28 67.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "59cf866a-de79-4797-ba47-3100825c7892")
+		(property "Reference" "R3"
+			(at 84.666 66.04 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "29.4k 0.1%"
+			(at 89.066 68.58 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 81.28 67.31 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 67.31 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "23c22a39-118e-4b49-b201-97c6ad16cfe5"))
+		(pin "2" (uuid "85ce2ab9-f5dd-4d29-93e2-ee4db057aacf"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "R3") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 81.28 74.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0ece555b-ebc7-4f31-b640-713b543f4443")
+		(property "Reference" "R4"
+			(at 84.666 73.66 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "37.4k 0.1%"
+			(at 89.066 76.2 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 81.28 74.93 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 74.93 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7a50dfeb-33d2-42de-9a0f-bf558f494542"))
+		(pin "2" (uuid "ddbf8c96-dd48-4369-9bcf-3261e06bcb7c"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "R4") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 81.28 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dca9f592-ca68-48db-9289-b813b048ec04")
+		(property "Reference" "#PWR005"
+			(at 81.28 78.74 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 81.28 82.55 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 81.28 78.74 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 78.74 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "fbb6601e-1a49-4458-b8f2-71b4298382c3"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR005") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 78.74 71.12) (xy 81.28 71.12))
+		(stroke (width 0) (type default))
+		(uuid "e2e62a55-90ce-4203-b37b-6b04a5f908cb")
+	)
+	(global_label "HOT_REF"
+		(shape passive)
+		(at 78.74 71.12 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "f6719a05-47ca-49ec-a2f6-dd50001d32f5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 60.96 63.5) (xy 63.5 63.5))
+		(stroke (width 0) (type default))
+		(uuid "c463c995-d87e-419a-a27e-94aea248bb56")
+	)
+	(global_label "COLD_REF"
+		(shape passive)
+		(at 60.96 63.5 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "18b203e7-b65b-48a4-8a66-a5270425160c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 63.5 63.5) (xy 81.28 63.5))
+		(stroke (width 0) (type default))
+		(uuid "2e3a93e1-a517-49ca-85e6-609f6d4a9516")
+	)
+	(junction
+		(at 63.5 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c6194a7f-f319-48e8-b33e-74d0d5e432a9")
+	)
+	(junction
+		(at 81.28 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ed78fd83-faa8-41dc-90ef-91cc163fffdc")
+	)
+	(rectangle
+		(start 116.84 12.7)
+		(end 210.82 93.98)
+		(stroke (width 0) (type dash))
+		(fill (type none))
+		(uuid "bd7f17ab-ffbf-4bcf-888e-50f053085a0d")
+	)
+	(text "Charger interlock"
+		(exclude_from_sim no)
+		(at 120.65 19.05 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "4efee2f1-5b0e-49db-b365-9afb1c73fec1")
+	)
+	(text "Both comparators must release VALID to enable the 10k termination at Mini J2-2."
+		(exclude_from_sim no)
+		(at 120.65 22.86 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "1dc70159-1bab-4044-adbe-73e8b10246af")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 132.08 36.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "77305792-83a1-46e4-bed1-a117698426cb")
+		(property "Reference" "R5"
+			(at 135.466 35.56 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "22k"
+			(at 136.016 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 132.08 36.83 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 36.83 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "9113022f-a1e1-4f91-b9ca-b9016fb8ce60"))
+		(pin "2" (uuid "1b60f111-924c-431c-bb03-cb0e216dd753"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "R5") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 132.08 33.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "58534403-8915-43ba-9c66-25b9c7799ac5")
+		(property "Reference" "#PWR006"
+			(at 132.08 33.02 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 132.08 29.464 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 132.08 33.02 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 33.02 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "04234420-d212-43aa-977b-a534ff2d5f19"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR006") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 132.08 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8a5e9d3b-fa92-44fe-867f-4d5db8283543")
+		(property "Reference" "R6"
+			(at 135.466 43.18 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "220k"
+			(at 136.566 45.72 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 132.08 44.45 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 44.45 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "819bf769-4933-4245-82dc-0d0c7b8a2ae3"))
+		(pin "2" (uuid "d4ddd573-21b5-47b8-80f7-04c16d93a345"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "R6") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 132.08 48.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fe189a0b-da9e-49d5-85bb-cd5a22a5d3b7")
+		(property "Reference" "#PWR007"
+			(at 132.08 48.26 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 132.08 52.07 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 132.08 48.26 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 48.26 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "0856ba1a-80a6-4768-b1c6-2674e28b05cb"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR007") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 129.54 40.64) (xy 132.08 40.64))
+		(stroke (width 0) (type default))
+		(uuid "a54b72ac-29dc-4c04-adf2-4c02734fded4")
+	)
+	(global_label "VALID"
+		(shape passive)
+		(at 129.54 40.64 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "ba51095d-c8c2-400f-a7a0-a4c4540de506")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(junction
+		(at 132.08 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c84748e5-fbea-470e-8085-d0ad2c066897")
+	)
+	(wire
+		(pts (xy 154.94 53.34) (xy 152.4 53.34))
+		(stroke (width 0) (type default))
+		(uuid "2fd2446b-ba78-4c99-b2bf-7112bbe64289")
+	)
+	(global_label "VALID"
+		(shape passive)
+		(at 152.4 53.34 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "9acf08b9-0c0b-44a4-ac88-317ccc278447")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 162.56 48.26) (xy 162.56 45.72))
+		(stroke (width 0) (type default))
+		(uuid "c1fa5673-50da-4135-b964-6824252cc441")
+	)
+	(global_label "SW_RETURN"
+		(shape passive)
+		(at 162.56 45.72 90)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left)
+		)
+		(uuid "ad926e8a-b04d-4c95-b974-2607b8f95936")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 162.56 58.42) (xy 162.56 60.96))
+		(stroke (width 0) (type default))
+		(uuid "837a676a-37bf-4ff1-b60c-fcee65a8d0b6")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 162.56 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "55fc725e-8c3b-4f18-9660-a4ed4dc6590d")
+		(property "Reference" "#PWR008"
+			(at 162.56 60.96 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 162.56 64.77 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 162.56 60.96 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 60.96 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "cb666308-cb7b-4fc2-b312-a5f95469fbc5"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR008") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:2N7002")
+		(at 160.02 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7c57e8a5-c3ca-42af-b2db-c0f19066c550")
+		(property "Reference" "Q1"
+			(at 157.48 29.01 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "2N7002"
+			(at 157.48 31.55 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 160.02 53.34 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF"
+			(at 160.02 53.34 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "25c2cdad-3526-466c-8f35-9410b7d43bba"))
+		(pin "2" (uuid "c320bb4e-1495-46fc-8b0a-8754546ae5d6"))
+		(pin "3" (uuid "f7ee22db-feea-4d8f-8079-7654dfcb88d6"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "Q1") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 185.42 31.75 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5d5af2c2-dff9-4325-b30c-78ad361f0c49")
+		(property "Reference" "R7"
+			(at 188.806 30.48 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "10.0k 1%"
+			(at 192.106 33.02 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 185.42 31.75 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 31.75 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ee400087-9810-4a07-a48d-e0837e51cede"))
+		(pin "2" (uuid "930e0383-4e71-444f-bd2a-035d1655952c"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "R7") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 182.88 35.56) (xy 185.42 35.56))
+		(stroke (width 0) (type default))
+		(uuid "7e77d8da-de27-4f8c-9686-9f439167a340")
+	)
+	(global_label "SW_RETURN"
+		(shape passive)
+		(at 182.88 35.56 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "2c44493a-7405-4c83-a720-a45c1cb9dae3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 182.88 27.94) (xy 185.42 27.94))
+		(stroke (width 0) (type default))
+		(uuid "0328b411-2c05-4cfe-9713-e919f1465870")
+	)
+	(global_label "CHARGER_TS"
+		(shape passive)
+		(at 182.88 27.94 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "5879dc8b-24d2-4690-a36d-946f21d909d9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts (xy 170.18 45.72) (xy 170.18 48.26))
+		(stroke (width 0) (type default))
+		(uuid "e9136b22-9dce-4704-861b-2ae937a39b9e")
+	)
+	(global_label "VBUS"
+		(shape passive)
+		(at 170.18 48.26 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "727545cf-0a00-49db-a60e-f3d6f6049aa7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 170.18 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b04c83c7-5f51-4638-9814-7a8ece5093a7")
+		(property "Reference" "TP1"
+			(at 171.45 44.45 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 171.45 46.99 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 170.18 45.72 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 45.72 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "47b0661d-8a8e-402a-82b7-cc54dc9d8eda"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "TP1") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 124.46 73.66) (xy 124.46 76.2))
+		(stroke (width 0) (type default))
+		(uuid "fa518e08-dca2-4183-9f3e-6223814bf5be")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 124.46 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a28dc0ac-eb27-4422-b7b4-98598f59c591")
+		(property "Reference" "#PWR009"
+			(at 124.46 76.2 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 124.46 80.01 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 124.46 76.2 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 76.2 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "6ca04ed5-2b97-43fa-94ba-a4b08e60b2e0"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR009") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 124.46 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "17e29199-7a49-47ec-a4ca-a546101c9de3")
+		(property "Reference" "TP2"
+			(at 125.73 72.39 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 125.73 74.93 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 124.46 73.66 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 73.66 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7067e3d1-aedd-4ded-bce4-6e5cbe5be8b5"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "TP2") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 134.62 73.66) (xy 134.62 76.2))
+		(stroke (width 0) (type default))
+		(uuid "ba92d5a3-1e43-416b-9dd7-0cce36cf0406")
+	)
+	(global_label "SENSOR"
+		(shape passive)
+		(at 134.62 76.2 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "b69292eb-173c-4a8c-a06e-009279002e6a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 134.62 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2321e614-e923-4651-8c76-0644d541ee23")
+		(property "Reference" "TP3"
+			(at 135.89 72.39 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "SENSOR"
+			(at 135.89 74.93 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 134.62 73.66 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 73.66 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7a102574-7a1d-43a4-8855-200db5f3a015"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "TP3") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 149.86 73.66) (xy 149.86 76.2))
+		(stroke (width 0) (type default))
+		(uuid "a8eb611d-5289-426f-9a83-74f025eab27b")
+	)
+	(global_label "CHARGER_TS"
+		(shape passive)
+		(at 149.86 76.2 270)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right)
+		)
+		(uuid "d64bab6b-292e-417f-b522-9ef53b1149e4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 149.86 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "30e8f3b1-2d6a-4cf3-8dad-a22d6bd9081e")
+		(property "Reference" "TP4"
+			(at 151.13 72.39 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "CHARGER_TS"
+			(at 151.13 74.93 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 149.86 73.66 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 73.66 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "d604d469-60de-4e15-8d55-f874c4c0e658"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "TP4") (unit 1))
+			)
+		)
+	)
+	(rectangle
+		(start 218.44 12.7)
+		(end 250.19 35.56)
+		(stroke (width 0) (type dash))
+		(fill (type none))
+		(uuid "250af2fb-4149-45f1-af14-1d099492320f")
+	)
+	(text "Power flags"
+		(exclude_from_sim no)
+		(at 222.25 19.05 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "43f629ff-d511-41fd-bfb6-4c9a6b2c6ebe")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 226.06 27.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "18853c99-c81e-4777-af2e-817e58a089d5")
+		(property "Reference" "#FLG01"
+			(at 226.06 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 226.06 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 226.06 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 226.06 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "fd00b34a-4359-41f9-928b-eb6a9ddf6514"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#FLG01") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 226.06 27.94) (xy 231.14 27.94))
+		(stroke (width 0) (type default))
+		(uuid "6e04dc8f-7745-4430-a8ff-1f39a4a6214d")
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 231.14 27.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "df43d845-5cce-4202-9efe-100a3def1b91")
+		(property "Reference" "#PWR010"
+			(at 231.14 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 231.14 24.384 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "2ab75e17-a9c7-4e0a-9b7c-2bd4aa790187"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR010") (unit 1))
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 241.3 27.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fbb76f74-d60a-4e1f-bf44-fd5557729f29")
+		(property "Reference" "#FLG02"
+			(at 241.3 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 241.3 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 241.3 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 241.3 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "431724bf-dd18-4bfe-8c87-60d85210db8f"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#FLG02") (unit 1))
+			)
+		)
+	)
+	(wire
+		(pts (xy 241.3 27.94) (xy 246.38 27.94))
+		(stroke (width 0) (type default))
+		(uuid "5936decc-1845-4aab-b1fe-dc465bf0e7cc")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 246.38 27.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "460f122b-39d5-4349-9cad-9904a91eb130")
+		(property "Reference" "#PWR011"
+			(at 246.38 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 246.38 31.75 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 246.38 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 27.94 0)
+			(effects
+				(font (size 1.27 1.27))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "42d55756-f792-4777-b133-a7e2ed54d011"))
+		(instances
+			(project "SmartMould-Battery-Adapter"
+				(path "/df6b3706-2f27-437b-803b-5dd26f004e07" (reference "#PWR011") (unit 1))
+			)
+		)
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+	(embedded_fonts no)
+)

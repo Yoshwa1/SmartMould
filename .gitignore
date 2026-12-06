@@ -1,15 +1,8 @@
-# Current hardware release and firmware sources
-/.bom-work/
-/PCB/*
-!/PCB/MouldLogger-RevD/
-/Enclosure/*
-!/Enclosure/RevD-Slim/
-/*.xlsx
-/*.pdf
-/*.png
-**/.pio/
-**/.vscode/
-**/__pycache__/
+.pio/
+.vscode/
+.history/
+__pycache__/
+*-backups/
 *.kicad_prl
 *.lck
-*-backups/
+*.pyc

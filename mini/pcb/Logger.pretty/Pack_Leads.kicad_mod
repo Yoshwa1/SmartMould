@@ -1,0 +1,5 @@
+(footprint "Pack_Leads"(version 20241229)(generator pcbnew)(layer "F.Cu")(attr smd)
+(fp_rect(start -3.1 -1.05)(end 3.1 1.05)(stroke(width .05)(type default))(fill none)(layer "F.CrtYd"))
+(pad "1" smd roundrect(at -2 0)(size 1.6 1.6)(roundrect_rratio .15)(layers "F.Cu" "F.Mask"))
+(pad "2" smd roundrect(at 0 0)(size 1.6 1.6)(roundrect_rratio .15)(layers "F.Cu" "F.Mask"))
+(pad "3" smd roundrect(at 2 0)(size 1.6 1.6)(roundrect_rratio .15)(layers "F.Cu" "F.Mask")))
