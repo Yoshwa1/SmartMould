@@ -40,6 +40,12 @@ You can explore two shaker runs before building a logger. On Windows, with Pytho
 2. Open the `viewer` folder and double-click `start-viewer.cmd`. The viewer opens in your browser. Keep the command window open while you use it.
 3. The same viewer works with Original, Compact and Mini. Under **Viewing**, select **Sample · Baseline shaker**, then **Sample · Stronger shaker** to see how the acceleration trace changes. To inspect a run from your device, choose **Open CSV files…**.
 
+## Record with a connected logger
+
+1. In the viewer, select **Connect USB** or **Connect Bluetooth**. Open **Settings** to see the connected model and its saved recording settings. Choose the motion rate, temperature and humidity rate, and recording mode, then select **Save to logger**.
+2. Return to **Viewer** and select **Start recording**. Select **Stop** to finish early or end a continuous run.
+3. Under **On the logger**, select the completed run and choose **View recording**. When the transfer finishes, select **Export run … CSV** to download the file.
+
 ## Build a device
 
 Start with the assembly guide for your model. Its device folder includes the printable enclosure, PCB manufacturing files and firmware.

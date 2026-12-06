@@ -2,10 +2,18 @@
 
 let configSupported = false, confirmedConfig = '', configBusy = false, configTimer;
 let configMessage = '', supportsFastMotion = false;
+let deviceModel = '';
+const deviceNotes = {
+    Original: 'Removable microSD. The mould temperature probe is read once per second.',
+    Compact: 'Removable microSD. The housing button controls recording.',
+    Mini: '512 MB built-in storage. Tap the housing button to record or stop. Hold it for power.'
+};
 const configIds = ['cfgMotion','cfgAir','buttonMode','cfgDuration'];
 function configValues() { return configIds.map(id=>el(id).value).join(' '); }
 
 function resetConfig() {
+    deviceModel = '';
+    el('configForm').reset();
     clearTimeout(configTimer);
     configSupported = configBusy = supportsFastMotion = false;
     confirmedConfig = configMessage = '';
@@ -22,13 +30,18 @@ function estimatedStreamBytes(count, rate, rowAfterTime) {
 }
 
 function syncConfigControls() {
-    const fastAvailable = !writer || supportsFastMotion;
+    el('settingsTitle').textContent = deviceModel ? deviceModel+' settings' : 'Device settings';
+    el('settingsSummary').textContent = !writer ? 'Connect a logger to see its settings.' :
+        deviceNotes[deviceModel] || (configSupported ? 'Settings reported by the connected logger.' :
+        'Waiting for settings support. Older firmware may only offer controls on the Viewer tab.');
+    el('configForm').hidden = !writer || !configSupported;
+    const fastAvailable = supportsFastMotion;
     for (const option of el('cfgMotion').options) {
-        if (Number(option.value)>=250) option.disabled=!fastAvailable;
+        if (Number(option.value)>=250) option.hidden=option.disabled=!fastAvailable;
     }
     el('motionRange').textContent=fastAvailable?'1–500 Hz':'1–20 Hz';
     const timed = el('buttonMode').value === '1';
-    for (const id of configIds) el(id).disabled = recording || configBusy;
+    for (const id of configIds) el(id).disabled = !confirmedConfig || recording || configBusy;
     el('cfgDuration').disabled ||= !timed;
     el('planLabel').hidden = timed;
     el('planMinutes').disabled = timed;
@@ -67,6 +80,12 @@ function requestConfig(command) {
 }
 
 function processConfig(line) {
+    const model = /^MODEL (Original|Compact|Mini)$/.exec(line);
+    if (model) {
+        deviceModel=model[1];
+        syncConfigControls();
+        return true;
+    }
     if (line==='CAP FAST_MOTION') {
         supportsFastMotion=true;
         syncConfigControls();

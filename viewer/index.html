@@ -36,8 +36,9 @@ main{max-width:none;padding:12px clamp(12px,2vw,36px) 28px}header{margin-bottom:
 <table class="comparisonTable"><thead><tr><th>Recording</th><th>Peak (g)</th><th>RMS (g)</th><th>XYZ samples</th></tr></thead><tbody id="compareResults"></tbody></table>
 <p id="compareVerdict"></p><small>Each start is a time in its original recording and becomes zero on the comparison axis. A negative start delays the trace. The cursor shows each original sample time. Each axis is centred on its mean in the selected window before calculating the XYZ magnitude. RMS describes sustained shaking. Peak shows the strongest captured instant.</small></div></section>
 <section id="settingsPage" hidden>
-<h2>Device settings</h2>
-<form id="configForm">
+<h2 id="settingsTitle">Device settings</h2>
+<p id="settingsSummary">Connect a logger to see its settings.</p>
+<form id="configForm" hidden>
 <section class="sheet"><h3>Housing button</h3><div class="fields">
 <label>Recording mode <select id="buttonMode"><option value="0">Continuous start / stop</option><option value="1">Timed recording</option></select></label>
 <label>Timed duration (s) <input id="cfgDuration" type="number" min="1" max="86400" value="60" required></label>
@@ -117,6 +118,7 @@ function sendCommand(cmd){
 }
 async function openRunControls(sendBytes){
  writer=sendBytes;
+ syncConfigControls();
  el('compat').textContent='Adjustable settings require the updated logger firmware.';
  el('recState').textContent='Checking logger…';
  el('recPanel').hidden=false;

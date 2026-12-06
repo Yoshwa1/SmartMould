@@ -144,6 +144,7 @@ void command(const char *line, Print &reply) {
     if (strcmp(line,"STATUS") && strcmp(line,"CONFIG")) lastActivity = millis();
     if (!strcmp(line,"STATUS")) {
         status(reply);
+        reply.println("MODEL Mini");
         reply.println("CAP START_OPTIONS");
         reply.println("CAP FAST_MOTION");
         reply.println("CAP CONFIG1");

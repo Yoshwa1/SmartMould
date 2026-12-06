@@ -133,6 +133,11 @@ void row(const String &motion, bool airSample = false) {
 void command(const char *line, Print &reply) {
     if (!strcmp(line,"STATUS")) {
         status(reply);
+#ifdef MOULD_LOGGER_COMPACT
+        reply.println("MODEL Compact");
+#elif defined(MOULD_LOGGER_REVB)
+        reply.println("MODEL Original");
+#endif
         reply.println("CAP START_OPTIONS");
 #ifdef MOULD_LOGGER_COMPACT
         reply.println("CAP FAST_MOTION");
